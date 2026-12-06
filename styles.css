@@ -418,14 +418,15 @@ a { color: inherit; text-decoration: none; }
 .card__val span { color: var(--muted); }
 
 /* ---------- Contact: the last navy card, followed only by the credits line ----------
-   "Let's talk!" on top; under it the e-mail (click copies) and LinkedIn; from 61% of the width the place over the live date + time */
+   "Let's talk!" on top; under it, from 61% of the width: the place over the live
+   date + time, then the e-mail (click copies) and LinkedIn */
 /* spacing as in Figma: logo 12px over the title, the details 32px under it */
 .contact__grid { display: grid; grid-template-columns: minmax(0, 61fr) minmax(0, 39fr); gap: 0; }
-.contact__title { grid-column: 1 / -1; grid-row: 2; font-size: var(--text-2xl); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); font-weight: 600; color: #fff; margin-bottom: 40px; }
+.contact__title { grid-column: 1 / -1; font-size: var(--text-2xl); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); font-weight: 600; color: #fff; margin-bottom: 32px; }
 /* the hero logo above "Let's talk!" (99x61 in Figma, 91x56 on a phone), a quiet 20% of the hero's light blue;
    decorative, like the hero's background logo. script.js adds .is-drawn when the card comes into view and the
    stroke mask draws it in like the hero. */
-.contact__logo { grid-column: 1 / -1; grid-row: 1; display: block; height: 61px; margin-bottom: 12px; width: auto; aspect-ratio: 125.6 / 79.1; }
+.contact__logo { grid-column: 1 / -1; display: block; height: 61px; margin-bottom: 12px; width: auto; aspect-ratio: 125.6 / 79.1; }
 .contact__logo-fill { fill: #b9cde0; fill-opacity: .2; }
 .contact__logo-line {
   fill: none; stroke: #fff; stroke-width: 17; stroke-linecap: round; stroke-linejoin: round;
@@ -434,10 +435,9 @@ a { color: inherit; text-decoration: none; }
 }
 .contact__logo.is-drawn .contact__logo-line { stroke-dashoffset: 0; }
 @media (prefers-reduced-motion: reduce) { .contact__logo-line { transition: none; stroke-dashoffset: 0; } }
-/* e-mail + LinkedIn sit right under "Let's talk!" (the action next to the call); place + live time on the right, level with them */
-.contact__body { display: contents; }
-.contact__place { grid-column: 2; grid-row: 3; align-self: end; font-size: var(--text-lg); line-height: 1.35; font-weight: 600; letter-spacing: -0.01em; color: #fff; }
-.contact__links { grid-column: 1; grid-row: 3; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.contact__body { grid-column: 2; }
+.contact__place { font-size: var(--text-lg); line-height: var(--leading-snug); font-weight: 600; letter-spacing: -0.02em; color: #fff; margin-bottom: 24px; }
+.contact__links { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .contact__link {
   display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; cursor: pointer;
   font: inherit; font-size: var(--text-md); font-weight: 500; color: #dbe4ec; transition: opacity .2s;
@@ -445,7 +445,7 @@ a { color: inherit; text-decoration: none; }
 .contact__link:hover { opacity: .7; }
 .contact__link svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
 a.contact__link:hover svg { transform: translate(2px, -2px); }
-@media (max-width: 900px) { .contact__grid { grid-template-columns: 1fr; } .contact__place { grid-column: 1; grid-row: 4; margin-top: 32px; } }
+@media (max-width: 900px) { .contact__grid { grid-template-columns: 1fr; } .contact__body { grid-column: 1; } }
 /* Quiet three-column footer under the last card */
 .footer {
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
