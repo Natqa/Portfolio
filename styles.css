@@ -23,17 +23,18 @@
   --max: 1280px;
   --sans: "Manrope", system-ui, -apple-system, sans-serif;
   /* Type: one family (Manrope), three weights (400 text, 500 UI, 600 headings) and seven sizes.
+     Sizes after apple.com, evened out so each step reads (72/40/24/20/17/15/12); Manrope runs wide, so body keeps normal tracking.
      Every font-size in this file uses one of these. */
-  --text-xs: 13px;                          /* tags, labels, tooltips, footer credits */
+  --text-xs: 12px;                          /* tags, labels, tooltips, footer credits */
   --text-sm: 15px;                          /* UI: menu, buttons, meta, captions, small links */
   --text-md: 17px;                          /* body copy */
   --text-lg: 20px;                          /* small headings (h3), eyebrow */
-  --text-xl: clamp(22px, 2.2vw, 28px);      /* lead paragraphs, statements, contact place + time */
-  --text-2xl: clamp(32px, 4vw, 48px);       /* section headings (h2) */
-  --text-3xl: clamp(40px, 5.6vw, 80px);     /* page titles (h1) */
-  --leading-tight: 1.08;                    /* headings */
-  --leading-snug: 1.3;                      /* xl leads */
-  --tracking-tight: -0.03em;                /* headings */
+  --text-xl: clamp(20px, 1.9vw, 24px);      /* lead paragraphs, statements, contact place + time */
+  --text-2xl: clamp(28px, 3vw, 40px);       /* section headings (h2) */
+  --text-3xl: clamp(40px, 5vw, 72px);       /* page titles (h1) */
+  --leading-tight: 1.1;                     /* headings */
+  --leading-snug: 1.4;                      /* xl leads */
+  --tracking-tight: -0.025em;               /* headings */
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,8 +44,8 @@ body {
   color: var(--ink);
   font-family: var(--sans);
   font-size: var(--text-md);
-  line-height: 1.5;
-  letter-spacing: -0.01em;
+  line-height: 1.6;
+  letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -190,8 +191,8 @@ a { color: inherit; text-decoration: none; }
 /* location + local time stacked under the title, as in Figma */
 .hero__title {
   font-size: var(--text-3xl);
-  line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-tight);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   font-weight: 600;
   color: #fff;
   max-width: 14em;
@@ -211,7 +212,11 @@ a { color: inherit; text-decoration: none; }
 }
 @keyframes status-pulse { 70%, 100% { box-shadow: 0 0 0 8px rgba(125, 219, 160, 0); } }
 @media (prefers-reduced-motion: reduce) { .hero__status::before { animation: none; box-shadow: 0 0 0 4px rgba(125, 219, 160, .2); } }
-.hero__status + .hero__title { margin-top: 24px; }
+/* second badge (years of experience): same glass pill, no status dot */
+.hero__status--plain { padding: 6px 14px; }
+.hero__status--plain::before { content: none; }
+.hero__badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.hero__badges + .hero__title { margin-top: 28px; }
 /* Background logo (Figma: 938x585 at 239,155 in a 1416x820 hero, #fffbe0 @ 4%).
    Draws itself in once on load; afterwards a soft spotlight follows the cursor
    (drifts on its own when idle) with a slight parallax. Driven by script.js. */
@@ -236,7 +241,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ---------- Project list (Framer-style rows) ---------- */
-.work-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 48px; gap: 24px; }
+.work-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 56px; gap: 24px; }
 .h2, .work-head h2 {
   font-size: var(--text-2xl);
   line-height: var(--leading-tight);
@@ -284,7 +289,7 @@ a { color: inherit; text-decoration: none; }
 }
 .tile__meta {
   display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
-  font-size: var(--text-sm); font-weight: 600; color: var(--muted);
+  font-size: var(--text-sm); font-weight: 600; letter-spacing: -0.01em; color: var(--muted);
 }
 .tile__meta h3 { font-size: inherit; font-weight: inherit; line-height: 1.4; color: var(--ink); }
 .tile__meta span { flex-shrink: 0; }
@@ -383,13 +388,13 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- About ---------- */
 /* the photo column is exactly one Work tile wide (same formula as .projects), so the two line up */
-.about { display: grid; grid-template-columns: clamp(160px, 15vw, 218px) minmax(0, 580px); gap: clamp(48px, 10vw, 140px); align-items: start; }
+.about { display: grid; grid-template-columns: clamp(160px, 15vw, 218px) minmax(0, 620px); gap: clamp(48px, 10vw, 140px); align-items: start; }
 /* Portrait: small square at the top of the text, as in Figma; cropped around the face */
 .about__photo { aspect-ratio: 1; border-radius: var(--radius-lg); overflow: hidden; background: var(--surface); }
 .about__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 /* both paragraphs in the lead size, a blank line between them (as in Figma) */
-.about__text { margin: 0 0 24px; font-size: var(--text-xl); line-height: var(--leading-snug); letter-spacing: -0.02em; }
-.about__text p + p { margin-top: 1.3em; }
+.about__text { margin: 0 0 32px; font-size: var(--text-lg); line-height: 1.5; letter-spacing: -0.005em; }
+.about__text p + p { margin-top: 1em; }
 
 /* shadcn Card (case study facts): 1px border, small shadow */
 .card {
@@ -413,15 +418,14 @@ a { color: inherit; text-decoration: none; }
 .card__val span { color: var(--muted); }
 
 /* ---------- Contact: the last navy card, followed only by the credits line ----------
-   "Let's talk!" on top; under it, from 61% of the width (as in Figma): the place over the live
-   date + time, then the e-mail (click copies) and LinkedIn */
+   "Let's talk!" on top; under it the e-mail (click copies) and LinkedIn; from 61% of the width the place over the live date + time */
 /* spacing as in Figma: logo 12px over the title, the details 32px under it */
 .contact__grid { display: grid; grid-template-columns: minmax(0, 61fr) minmax(0, 39fr); gap: 0; }
-.contact__title { grid-column: 1 / -1; font-size: var(--text-2xl); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); font-weight: 600; color: #fff; margin-bottom: 32px; }
+.contact__title { grid-column: 1 / -1; grid-row: 2; font-size: var(--text-2xl); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); font-weight: 600; color: #fff; margin-bottom: 40px; }
 /* the hero logo above "Let's talk!" (99x61 in Figma, 91x56 on a phone), a quiet 20% of the hero's light blue;
    decorative, like the hero's background logo. script.js adds .is-drawn when the card comes into view and the
    stroke mask draws it in like the hero. */
-.contact__logo { grid-column: 1 / -1; display: block; height: 61px; margin-bottom: 12px; width: auto; aspect-ratio: 125.6 / 79.1; }
+.contact__logo { grid-column: 1 / -1; grid-row: 1; display: block; height: 61px; margin-bottom: 12px; width: auto; aspect-ratio: 125.6 / 79.1; }
 .contact__logo-fill { fill: #b9cde0; fill-opacity: .2; }
 .contact__logo-line {
   fill: none; stroke: #fff; stroke-width: 17; stroke-linecap: round; stroke-linejoin: round;
@@ -430,9 +434,10 @@ a { color: inherit; text-decoration: none; }
 }
 .contact__logo.is-drawn .contact__logo-line { stroke-dashoffset: 0; }
 @media (prefers-reduced-motion: reduce) { .contact__logo-line { transition: none; stroke-dashoffset: 0; } }
-.contact__body { grid-column: 2; }
-.contact__place { font-size: var(--text-lg); line-height: var(--leading-snug); font-weight: 600; letter-spacing: -0.02em; color: #fff; margin-bottom: 24px; }
-.contact__links { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+/* e-mail + LinkedIn sit right under "Let's talk!" (the action next to the call); place + live time on the right, level with them */
+.contact__body { display: contents; }
+.contact__place { grid-column: 2; grid-row: 3; align-self: end; font-size: var(--text-lg); line-height: 1.35; font-weight: 600; letter-spacing: -0.01em; color: #fff; }
+.contact__links { grid-column: 1; grid-row: 3; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .contact__link {
   display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; cursor: pointer;
   font: inherit; font-size: var(--text-md); font-weight: 500; color: #dbe4ec; transition: opacity .2s;
@@ -440,12 +445,12 @@ a { color: inherit; text-decoration: none; }
 .contact__link:hover { opacity: .7; }
 .contact__link svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
 a.contact__link:hover svg { transform: translate(2px, -2px); }
-@media (max-width: 900px) { .contact__grid { grid-template-columns: 1fr; } .contact__body { grid-column: 1; } }
+@media (max-width: 900px) { .contact__grid { grid-template-columns: 1fr; } .contact__place { grid-column: 1; grid-row: 4; margin-top: 32px; } }
 /* Quiet three-column footer under the last card */
 .footer {
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
   padding: 24px var(--gutter) 28px;
-  font-size: var(--text-xs); line-height: 1.4; color: var(--muted);
+  font-size: var(--text-sm); line-height: 1.4; color: var(--muted);
 }
 .footer__credit { text-align: center; }
 .footer__top { justify-self: end; color: var(--ink); font-weight: 600; transition: opacity .2s; }
@@ -511,7 +516,7 @@ a.contact__link:hover svg { transform: translate(2px, -2px); }
 }
 .case-intro .card { background: var(--surface); }
 .text-block + .text-block { margin-top: 28px; }
-.text-block h3 { font-size: var(--text-lg); font-weight: 600; margin-bottom: 6px; }
+.text-block h3, .text-block h2 { font-size: var(--text-lg); font-weight: 600; margin-bottom: 6px; }
 .text-block p { color: var(--muted); line-height: 1.6; }
 .text-block ul { color: var(--muted); padding-left: 20px; }
 .text-block li + li { margin-top: 6px; }
@@ -527,7 +532,7 @@ a.contact__link:hover svg { transform: translate(2px, -2px); }
   padding: clamp(28px, 4vw, 48px);
 }
 .challenge .label { color: #9fb3c6; }
-.challenge p {
+.challenge p:not(.label) {
   font-size: var(--text-xl);
   line-height: var(--leading-snug);
   letter-spacing: -0.02em;
@@ -550,7 +555,7 @@ a.contact__link:hover svg { transform: translate(2px, -2px); }
   display: grid; grid-template-columns: 1fr 2fr; gap: 24px;
   padding: 22px 8px 0;
 }
-.shot__cap h3 { font-size: var(--text-lg); font-weight: 600; }
+.shot__cap h3, .shot__cap h2 { font-size: var(--text-lg); font-weight: 600; }
 .shot__cap p { color: var(--muted); }
 .scroll-hint { display: none; font-size: var(--text-xs); color: var(--muted); margin-top: 8px; }
 
@@ -567,7 +572,7 @@ a.contact__link:hover svg { transform: translate(2px, -2px); }
   transition: background .3s;
 }
 .next:hover { background: #fff; }
-.next h3 { font-size: var(--text-2xl); letter-spacing: var(--tracking-tight); line-height: var(--leading-tight); margin-top: 8px; }
+.next h3, .next h2 { font-size: var(--text-2xl); font-weight: 600; letter-spacing: var(--tracking-tight); line-height: var(--leading-tight); margin-top: 8px; }
 .next__arrow {
   flex: none; width: 64px; height: 64px; border-radius: 50%;
   background: var(--ink); color: #fff; display: grid; place-items: center;
@@ -595,9 +600,10 @@ a.contact__link:hover svg { transform: translate(2px, -2px); }
   .projects { grid-auto-columns: calc(100% * .62); }
 }
 @media (max-width: 600px) {
-  :root { --text-md: 16px; }
-  /* the two About paragraphs at 22px made a very long column on a phone; 18px keeps them a step above body */
-  .about__text { margin-bottom: 20px; font-size: 18px; line-height: 1.45; letter-spacing: -0.01em; }
+  :root { --text-md: 16px; --text-lg: 18px; }
+  /* the two About paragraphs at desktop size made a very long column on a phone; --text-lg (18px here) keeps them a step above body */
+  .about__text { margin-bottom: 24px; font-size: var(--text-lg); line-height: 1.5; letter-spacing: -0.005em; }
+  .hero__title { line-height: 1.08; }
   .about { gap: 28px; }
   .contact__logo { height: 56px; margin-bottom: 8px; }
   :root { --radius-xl: 28px; --radius-lg: 20px; --radius-md: 10px; }
@@ -622,7 +628,7 @@ a.contact__link:hover svg { transform: translate(2px, -2px); }
 /* ---------- Case study page: Bulk Lead Creation (overview + mini case studies) ----------
    Built from the Figma structure proposal. Red marks a pain point in the old flow, green the fix
    with the same number. Everything else uses the tokens above. */
-:root { --pain: #c7331f; --fix: #1c8754; }
+:root { --pain: #c7331f; --fix: #177245; }   /* both ≥4.5:1 on --surface (WCAG AA for 12px labels) */
 .cs-back {
   display: inline-flex; align-items: center; margin-bottom: 28px;
   padding: 8px 14px; border-radius: var(--radius-pill);
@@ -654,7 +660,7 @@ a.contact__link:hover svg { transform: translate(2px, -2px); }
   background: var(--surface); border-radius: var(--radius-lg); overflow: hidden;
   transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease;
 }
-.cs-case > :not(img) { padding: 0 20px; }
+.cs-case > :not(img):not(.cs-case__thumb) { padding: 0 20px; }
 .cs-case img { width: 100%; aspect-ratio: 290 / 250; object-fit: cover; margin-bottom: 10px; }
 .cs-case h3 { font-size: var(--text-lg); line-height: var(--leading-snug); font-weight: 600; }
 .cs-case p { flex: 1; color: var(--muted); font-size: var(--text-sm); }
@@ -666,8 +672,8 @@ a.contact__link:hover svg { transform: translate(2px, -2px); }
 .cs-head .h2 { margin-top: 12px; max-width: 18ch; }
 .cs-pch { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 40px; margin-top: 48px; align-items: start; }
 .cs-pch .text-block + .text-block, .cs-il .text-block + .text-block { margin-top: 0; }
-.cs-hmw { margin-top: 0; }
-.cs-hmw p:last-child { font-size: var(--text-lg); }
+.cs-hmw { margin-top: 0; padding: 28px 32px 32px; }
+.cs-hmw p:not(.label) { font-size: var(--text-lg); font-weight: 500; line-height: 1.4; letter-spacing: -0.01em; max-width: none; margin-top: 10px; }
 .cs-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .cs-chips span { padding: 6px 12px; border-radius: var(--radius-pill); background: var(--surface); font-size: var(--text-xs); font-weight: 600; }
 
@@ -695,7 +701,9 @@ a.contact__link:hover svg { transform: translate(2px, -2px); }
 .cs-pain:last-child { scroll-snap-align: end; }
 .cs-pain__panel {
   display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 24px; align-items: center;
-  height: clamp(400px, 40vw, 540px); padding: 0 48px; overflow: hidden;
+  /* capped by screen height so the whole Before/After block fits and can pin on ~800px-tall laptops */
+  --ph: clamp(340px, min(40vw, 100vh - 352px), 540px); --pt: clamp(56px, 6.4vw, 92px);
+  height: var(--ph); padding: 0 48px; overflow: hidden;
   background: var(--surface); border-radius: var(--radius-xl);
 }
 .cs-pain__phone { align-self: end; height: 92%; display: flex; justify-content: center; overflow: hidden; }
@@ -710,7 +718,7 @@ a.contact__link:hover svg { transform: translate(2px, -2px); }
   display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%;
   background: var(--pain); color: #fff; font-style: normal; font-size: var(--text-xs); font-weight: 600; letter-spacing: 0;
 }
-.cs-pain h4 { font-size: var(--text-2xl); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); font-weight: 600; }
+.cs-pain h4 { font-size: var(--text-xl); line-height: var(--leading-snug); letter-spacing: -0.02em; font-weight: 600; }   /* = .cs-h3 sub-headings; section h2 keeps 40 */
 .cs-pain p { color: var(--muted); max-width: 40ch; }
 .cs-pain__cap { font-size: var(--text-sm); font-weight: 600; color: var(--muted); }
 .cs-dots { margin-top: 4px; }
@@ -749,7 +757,7 @@ a.contact__link:hover svg { transform: translate(2px, -2px); }
   background: var(--surface-2); border: 1px solid var(--border); color: var(--ink); font-size: var(--text-sm); font-weight: 500;
 }
 .cs-flow--after .cs-flow__steps span { background: rgba(255, 255, 255, .12); border-color: transparent; color: #fff; }
-.cs-flow__steps i { width: 18px; height: 18px; font-size: 10px; }
+.cs-flow__steps i { width: 20px; height: 20px; font-size: var(--text-xs); }
 .cs-flow--after .cs-flow__steps i { background: var(--fix); }
 .cs-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .cs-metrics div { padding: 22px; border: 1px solid var(--border); border-radius: var(--radius-lg); }
@@ -766,7 +774,6 @@ a.contact__link:hover svg { transform: translate(2px, -2px); }
   .cs-pain__text { order: -1; }
   .cs-pain__phone { height: min(260px, 30vh); }
   .cs-pain__phone img { height: 170%; }
-  .cs-pain h4 { font-size: var(--text-xl); }
   .cs-flow { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
@@ -779,19 +786,21 @@ a.contact__link:hover svg { transform: translate(2px, -2px); }
 .cs-intro { margin-top: 48px; display: grid; gap: 48px; }
 .cs-band { position: relative; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; min-height: 420px; border-radius: var(--radius-xl, 40px); background: #fff; overflow: hidden; }
 .cs-band__text { position: relative; z-index: 1; padding: 64px 0 64px 64px; display: flex; flex-direction: column; gap: 24px; }
-.cs-band__label { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #637990; }
-.cs-band__title { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; font-weight: 600; color: var(--ink); }
+.cs-band__label { font-size: var(--text-xs); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.cs-band__title { font-size: var(--text-2xl); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); font-weight: 600; color: var(--ink); }
 .cs-band__title s { display: block; color: var(--muted); opacity: .55; text-decoration-thickness: 2px; }
 .cs-band__title span { display: block; margin-top: 6px; }
 .cs-band__title em { font-style: normal; color: #637990; }
 .cs-band__pills { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; padding: 0; }
-.cs-band__pills li { padding: 8px 16px; border-radius: 999px; background: #f0f3f6; border: 1px solid #dde3ea; font-size: 14px; font-weight: 500; color: var(--ink); }
+.cs-band__pills li { padding: 8px 16px; border-radius: 999px; background: #f0f3f6; border: 1px solid #dde3ea; font-size: var(--text-xs); font-weight: 500; color: var(--ink); }
 .cs-band__art { width: 100%; height: 100%; object-fit: cover; object-position: left center; align-self: stretch;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%); mask-image: linear-gradient(90deg, transparent 0, #000 22%); }
 .cs-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
 .cs-col { border-top: 1px solid var(--border); padding-top: 20px; }
-.cs-col h3 { font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 12px; }
-.cs-col p { font-size: 16px; line-height: 1.5; color: var(--muted); }
+.cs-col h3 { font-size: var(--text-lg); font-weight: 600; color: var(--ink); margin-bottom: 12px; }
+.cs-col p { font-size: var(--text-md); line-height: 1.5; color: var(--muted); }
+.cs-col ul { font-size: var(--text-md); line-height: 1.5; color: var(--muted); padding-left: 20px; }
+.cs-col li + li { margin-top: 6px; }
 @media (max-width: 900px) {
   .cs-band { grid-template-columns: 1fr; min-height: 0; }
   .cs-band__text { padding: 40px 32px 8px; }
@@ -812,20 +821,20 @@ a.contact__link:hover svg { transform: translate(2px, -2px); }
 .cs-media--map { background: #eef1f4; }
 
 /* ---- Mini case studies: project-blue block (Figma: S1 project blue) ---- */
-.cs-cases-section { background: #5b6f85; color: #fff; }
-.cs-cases-section .label { color: #c9d5e1; }
+.cs-cases-section { background: var(--navy); color: #fff; }
+.cs-cases-section .label { color: #9fb3c6; }
 .cs-cases-section .cs-h2 { color: #fff; }
 .cs-cases-section .cs-lead { color: rgba(255,255,255,.78); }
 .cs-steps { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.cs-steps li { display: flex; align-items: center; gap: 10px; font-size: var(--text-base, 16px); font-weight: 500; color: #fff; white-space: nowrap; }
+.cs-steps li { display: flex; align-items: center; gap: 10px; font-size: var(--text-sm); font-weight: 500; color: #fff; white-space: nowrap; }
 .cs-steps li::after { content: ""; flex: 1; height: 2px; background: rgba(255,255,255,.3); border-radius: 2px; margin-left: 6px; }
 .cs-steps li:last-child::after { display: none; }
-.cs-steps i { font-style: normal; display: inline-grid; place-items: center; min-width: 34px; height: 30px; padding: 0 8px; border-radius: 999px; background: #fff; color: #5b6f85; font-size: 13px; font-weight: 600; }
+.cs-steps i { font-style: normal; display: inline-grid; place-items: center; min-width: 34px; height: 30px; padding: 0 8px; border-radius: 999px; background: #fff; color: var(--navy); font-size: var(--text-xs); font-weight: 600; }
 .cs-cases-section .cs-cases { margin-top: 32px; }
 .cs-cases-section .cs-case { background: #fff; color: var(--ink); }
 .cs-cases-section .cs-case .label { color: var(--ink); }
 .cs-cases-section .cs-case .label em { font-style: normal; color: var(--muted); text-transform: none; letter-spacing: 0; font-weight: 500; }
-.cs-cases-section .cs-case:hover { box-shadow: 0 24px 48px -24px rgba(10, 20, 30, .55); }
+.cs-cases-section .cs-case:hover { transform: none; box-shadow: none; }
 @media (max-width: 900px) {
   .cs-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; }
   .cs-steps li:nth-child(2)::after { display: none; }
@@ -838,8 +847,11 @@ a.contact__link:hover svg { transform: translate(2px, -2px); }
 /* Before carousel tile: equal side margins like Figma (72 / 900 px, gap 102) */
 @media (min-width: 901px) {
   .cs-pain__panel { grid-template-columns: 32.3% minmax(0, 1fr); column-gap: 13.5%; padding: 0 8%; align-items: center; }
-  .cs-pain__phone { align-self: stretch; height: auto; display: block; padding-top: clamp(56px, 6.4vw, 92px); }
+  /* phone narrows on short screens so the marked spot (down to ~90% of the screen) stays in view */
+  .cs-pain__phone { align-self: stretch; justify-self: center; width: min(100%, calc((var(--ph) - var(--pt)) / 1.95)); height: auto; display: block; padding-top: var(--pt); overflow: visible; }
   .cs-pain__phone img { width: 100%; height: auto; }
+  /* Before shots carry 24px of transparent room each side so the numbered markers are never cut */
+  #before .cs-pain__phone img { width: 119.67%; max-width: none; margin-left: -9.84%; border-radius: 0; box-shadow: none; filter: drop-shadow(0 20px 30px rgba(20,32,43,.22)); }
 }
 
 /* After carousel: same as Before, green fixes */
@@ -849,6 +861,8 @@ a.contact__link:hover svg { transform: translate(2px, -2px); }
 .cs-pain__was { display: block; margin-top: 4px; color: var(--muted); opacity: .7; font-size: var(--text-sm); }
 
 /* Home tile with a looping preview video (Bulk Lead Creation) */
+.tile__media--full img { inset: 0; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; box-shadow: none; }
+.tile:hover .tile__media--full img { transform: scale(1.02); }
 .tile__media--video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
 .tile:hover .tile__media--video video { transform: scale(1.02); }
 @media (prefers-reduced-motion: reduce) { .tile__media--video video { transition: none; } }
@@ -863,7 +877,7 @@ a.contact__link:hover svg { transform: translate(2px, -2px); }
 .cs-stat__ico { display: block; color: var(--ink); margin-bottom: 12px; }
 .cs-hd { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; }
 .cs-sub { margin-top: 6px; color: var(--muted); font-size: var(--text-sm); }
-.cs-note { font-size: var(--text-xs); color: var(--muted); }
+.cs-note { font-size: var(--text-xs); color: var(--muted); margin-top: 8px; }
 .cs-note--ok::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #2e7d4f; vertical-align: 1px; }
 .cs-foot { color: var(--muted); font-size: var(--text-xs); }
 .cs-screens--3, .cs-screens--4 { justify-content: center; padding: 48px clamp(20px, 3vw, 40px) 40px; }
@@ -873,3 +887,457 @@ a.contact__link:hover svg { transform: translate(2px, -2px); }
 @media (max-width: 900px) {
   .cs-screens--3, .cs-screens--4 { justify-content: start; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(170px, 60%); }
 }
+
+/* Floating case-study navigation (case-sales): two pills at the bottom while a case study is on screen */
+.cs-float {
+  position: fixed; left: 50%; bottom: 20px; z-index: 45;
+  display: flex; gap: 4px; padding: 5px;
+  border-radius: var(--radius-pill);
+  /* more glass than the top menu: mostly see-through, stronger blur, light rim */
+  background: linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,.16));
+  border: 1px solid rgba(255,255,255,.55);
+  backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 10px 30px -14px rgba(20,32,43,.22);
+  transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+  transition: opacity .25s, transform .25s;
+}
+.cs-float.is-on { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+.cs-float[hidden] { display: none; }
+.cs-float__btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 44px; padding: 0 18px; border-radius: var(--radius-pill);
+  font-weight: 600; font-size: var(--text-sm); line-height: 1; color: var(--ink); white-space: nowrap;
+  transition: background-color .2s, color .2s;
+}
+/* both buttons equal: same width, same glass look */
+.cs-float { display: grid; grid-template-columns: 1fr 1fr; }
+.cs-float__btn { justify-content: center; background: rgba(255,255,255,.4); box-shadow: inset 0 0 0 1px rgba(255,255,255,.6); }
+.cs-float__btn:hover { background: rgba(255,255,255,.7); }
+.cs-float__btn svg { transition: transform .2s; }
+.cs-float__btn:first-child:hover svg { transform: translateY(-2px); }
+.cs-float__btn--next svg { transition: transform .2s; }
+.cs-float__btn--next:hover svg { transform: translateX(3px); }
+.cs-float__btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 520px) {
+  .cs-float { bottom: 12px; max-width: calc(100vw - 24px); }
+  .cs-float__btn { height: 42px; padding: 0 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .cs-float { transition: none; } }
+
+/* Before/After tiles: text starts at the same height in every tile (Figma: Text at y=120 of 560) */
+@media (min-width: 901px) {
+  .cs-pain__text { align-self: start; padding-top: calc(var(--ph) * .2); }
+}
+
+/* Flow strip (Search → Select → Act → Get feedback): plays each time it comes into view */
+@media (prefers-reduced-motion: no-preference) {
+  .cs-steps.is-anim li { --d: calc(var(--i) * .45s); }
+  .cs-steps.is-anim i { transform: scale(.3); opacity: 0; }
+  .cs-steps.is-anim li > span { display: inline-block; opacity: 0; transform: translateX(-14px); }
+  .cs-steps.is-anim li::after { transform: scaleX(0); transform-origin: left center; }
+  .cs-steps.is-play i { animation: csStepDot .55s cubic-bezier(.34, 1.56, .64, 1) var(--d) forwards; }
+  .cs-steps.is-play li > span { animation: csStepTxt .45s ease-out calc(var(--d) + .15s) forwards; }
+  .cs-steps.is-play li::after { animation: csStepLine .6s cubic-bezier(.5, 0, .5, 1) calc(var(--d) + .25s) forwards; }
+  .cs-steps.is-play li:last-child i { animation: csStepDot .55s cubic-bezier(.34, 1.56, .64, 1) var(--d) forwards, csStepPing 1.1s ease-out calc(var(--d) + .55s); }
+}
+@keyframes csStepDot { to { transform: scale(1); opacity: 1; } }
+@keyframes csStepTxt { to { opacity: 1; transform: none; } }
+@keyframes csStepLine { to { transform: scaleX(1); } }
+@keyframes csStepPing { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.7); } 100% { box-shadow: 0 0 0 14px rgba(255,255,255,0); } }
+
+/* Case cards: phone sits on the tinted thumb and floats gently while hovered */
+.cs-case__thumb { position: relative; display: block; aspect-ratio: 290 / 250; overflow: hidden; background: #e3e9ef; margin-bottom: 10px; }
+.cs-case .cs-case__thumb img { position: absolute; left: 21.54%; top: 14.4%; width: 56.92%; height: auto; aspect-ratio: auto; margin: 0; object-fit: fill; filter: drop-shadow(0 5px 12px rgba(20, 32, 43, .16)); }
+@media (prefers-reduced-motion: no-preference) {
+  .cs-case .cs-case__thumb img { animation: csCaseFloat 2.6s ease-in-out infinite; animation-play-state: paused; }
+  .cs-case:hover .cs-case__thumb img, .cs-case:focus-visible .cs-case__thumb img { animation-play-state: running; }
+}
+@keyframes csCaseFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+/* Case 01: what had to change — the search path on real screens */
+.cs-shift { display: grid; gap: 20px; }
+.cs-shift__img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); }
+
+/* Case cards: "Read case study" is a real button, pinned to the bottom of every card */
+.cs-cases-section .cs-case > .cs-case__go {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  height: 44px; margin: 10px 20px 0; padding: 0; border-radius: var(--radius-pill);
+  background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px rgba(20, 32, 43, .18);
+  font-size: var(--text-sm); font-weight: 600; transition: background-color .2s, color .2s, box-shadow .2s;
+}
+.cs-cases-section .cs-case:hover > .cs-case__go,
+.cs-cases-section .cs-case:focus-visible > .cs-case__go { background: var(--ink); color: #fff; box-shadow: none; }
+
+.cs-results-label { font-size: var(--text-lg); font-weight: 600; color: var(--ink); margin: 8px 0 -6px; }
+/* Case 01 ending: Results closes the case (numbers + one line on impact), then What I learned */
+.cs-results .cs-results-label { margin: 0; }
+.cs-results__line { max-width: 60ch; }
+.cs-learn { padding: 24px 28px; border-radius: var(--radius-lg); border: 1px solid var(--line); }
+.cs-note--above { margin: 10px 0 -6px; }
+
+/* Case study sections: 1216px content column (matches Figma) */
+.cs-case-section > .wrap { max-width: calc(1216px + 2 * var(--gutter)); }
+
+/* Case 02 — two selection methods: phone cards (video) first, text captions underneath */
+.cs-video--methods { aspect-ratio: 1600 / 752; height: auto; max-height: none; }
+.cs-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.cs-method { display: grid; gap: 8px; padding: 4px 8px 0; }
+.cs-method__head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.cs-method__head h4 { font-size: var(--text-lg); font-weight: 600; color: var(--ink); }
+.cs-method > p { color: var(--muted); font-size: var(--text-sm); line-height: 1.5; max-width: 34em; }
+.cs-method__pill { padding: 4px 10px; border-radius: var(--radius-pill); background: var(--surface); font-size: var(--text-xs); font-weight: 600; color: var(--ink); }
+@media (max-width: 720px) { .cs-methods { grid-template-columns: 1fr; gap: 32px; } }
+.cs-metrics.cs-decisions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 720px) { .cs-metrics.cs-decisions { grid-template-columns: 1fr; } }
+.cs-dec__icon { display: block; color: var(--ink); margin-bottom: 14px; }
+/* Case 02 — Results: 3 equal tiles */
+.cs-metrics.cs-metrics--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 720px) { .cs-metrics.cs-metrics--3 { grid-template-columns: 1fr; } }
+
+/* Case 04 — happy / unhappy path panels + developer note */
+.cs-paths { display: grid; gap: 20px; margin-top: 24px; }
+.cs-devnote { display: flex; gap: 14px; align-items: flex-start; margin-top: 20px; padding: 20px 24px; border: 1.5px solid var(--surface); border-radius: var(--radius-lg); }
+.cs-devnote .cs-dec__icon { flex: none; color: var(--ink); }
+.cs-devnote p { color: var(--muted); font-size: var(--text-sm); line-height: 1.5; }
+.cs-metrics.cs-decisions.cs-decisions--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 960px) { .cs-metrics.cs-decisions.cs-decisions--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .cs-metrics.cs-decisions.cs-decisions--4 { grid-template-columns: 1fr; } }
+
+/* Full-flow video: play / pause button (the video is ~30 s, so it must be stoppable) */
+.cs-media--ctl, .cs-vwrap { position: relative; }
+.cs-vctl {
+  position: absolute; right: 20px; bottom: 20px; width: 44px; height: 44px;
+  display: grid; place-items: center; border-radius: 50%; cursor: pointer;
+  background: var(--surface-2); color: var(--ink); border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+  transition: background .2s, transform .2s;
+}
+.cs-vctl:hover { background: var(--surface); }
+.cs-vctl:active { transform: scale(.96); }
+.cs-vctl:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.cs-vctl__play { display: none; margin-left: 2px; }
+.cs-vctl.is-paused .cs-vctl__play { display: block; }
+.cs-vctl.is-paused .cs-vctl__pause { display: none; }
+/* Time bar next to the button: shows (and lets you drag to) the current point of the video.
+   Appears on hover / keyboard focus, and stays once the play / pause button has been used. */
+.cs-vbar {
+  position: absolute; left: 20px; right: 76px; bottom: 20px; height: 44px;
+  display: flex; align-items: center; gap: 14px; padding: 0 18px;
+  border-radius: var(--radius-pill); background: var(--surface-2); border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+  font-size: var(--text-xs); font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums;
+  opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .25s ease, transform .25s ease;
+}
+.cs-media--ctl:hover .cs-vbar, .cs-media--ctl:focus-within .cs-vbar, .cs-media--ctl.is-touched .cs-vbar {
+  opacity: 1; transform: none; pointer-events: auto;
+}
+.cs-vbar__time { flex-shrink: 0; }
+.cs-vbar__range {
+  --p: 0%;
+  flex: 1; min-width: 0; height: 20px; margin: 0; background: none; cursor: pointer;
+  -webkit-appearance: none; appearance: none;
+}
+.cs-vbar__range::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 2px; background: linear-gradient(var(--ink), var(--ink)) 0 / var(--p) 100% no-repeat, var(--border);
+}
+.cs-vbar__range::-moz-range-track { height: 4px; border-radius: 2px; background: var(--border); }
+.cs-vbar__range::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--ink); }
+.cs-vbar__range::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 12px; height: 12px; margin-top: -4px; border-radius: 50%; background: var(--ink); border: 0;
+}
+.cs-vbar__range::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--ink); border: 0; }
+.cs-vbar__range:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; border-radius: 4px; }
+@media (max-width: 600px) {
+  .cs-vbar { left: 12px; right: 64px; bottom: 12px; gap: 10px; padding: 0 14px; }
+  .cs-vctl { right: 12px; bottom: 12px; }
+}
+@media (hover: none) { .cs-media--ctl .cs-vbar { opacity: 1; transform: none; pointer-events: auto; } }
+.cs-video--wide { aspect-ratio: 1600 / 1000; height: auto; max-height: none; }
+@media (max-width: 720px) {
+  .cs-vctl { width: 36px; height: 36px; right: 12px; bottom: 12px; }
+  .cs-vctl svg { width: 16px; height: 16px; }
+}
+
+/* ---------- Case study page: CRN Update Workflow (minimal, after damianskotzke.com) ----------
+   Facts card + Problem / Solution / Result, then each screen alone in a big grey card, no captions. */
+/* facts: four tiles with an icon, a caps label and the value; Scope is wider and shows chips */
+.crn-facts { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: clamp(40px, 5vw, 64px); }
+.crn-facts--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.crn-fact { display: flex; flex-direction: column; gap: 6px; padding: 22px; border-radius: var(--radius-lg); background: var(--surface); }
+.crn-fact__ico { color: var(--navy); margin-bottom: 10px; }
+.crn-fact__key { font-size: var(--text-xs); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.crn-fact__val { font-size: var(--text-lg); font-weight: 600; line-height: 1.3; }
+.crn-fact__chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.crn-fact__chips span { padding: 5px 12px; border-radius: var(--radius-pill); background: var(--surface-2); font-size: var(--text-xs); font-weight: 600; }
+.crn-psr { margin-top: 48px; }
+.crn-psr h2 { font-size: var(--text-lg); font-weight: 600; color: var(--ink); margin-bottom: 12px; }
+@media (max-width: 900px) { .crn-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } .crn-fact--wide { grid-column: 1 / -1; order: 1; } }
+/* phones: one compact row per fact, icon on the left */
+@media (max-width: 600px) {
+  .crn-facts { grid-template-columns: 1fr; gap: 8px; }
+  .crn-fact { display: grid; grid-template-columns: 22px 1fr; column-gap: 14px; row-gap: 2px; padding: 16px 18px; align-items: center; }
+  .crn-fact__ico { grid-row: 1 / span 2; margin: 0; }
+  .crn-fact__val { font-size: var(--text-md); }
+}
+.crn-shot { padding: clamp(20px, 6.2vw, 88px); border-radius: var(--radius-xl); background: var(--surface); }
+.crn-shot img { width: 100%; max-width: 738px; height: auto; margin: 0 auto; border-radius: var(--radius-md); }   /* flat: no shadow, a bit smaller than the card */
+.crn-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.crn-gallery > .crn-shot, .crn-gallery > .crn-pair { max-width: 1216px; margin-left: auto; margin-right: auto; }   /* screen cards 1216px wide, centered (Figma 4:127) */
+.crn-pair .crn-shot { padding: clamp(20px, 5vw, 72px) clamp(16px, 1.6vw, 22px); display: grid; place-items: center; }
+@media (max-width: 900px) { .crn-pair { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .crn-pair { gap: 8px; } }
+/* Before / After switch above the CRN screens (same pill as the Bulk Lead page) */
+.crn-phase { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 24px; padding-bottom: 12px; }
+.crn-phase .cs-note { margin-top: 0; }
+.stack > .crn-phase + * { margin-top: 0; }
+#after.crn-phase { padding-top: 48px; }
+/* CRN full-flow video: same card as the screens, same 738px width */
+.crn-video .cs-video { aspect-ratio: 1856 / 1176; max-width: 738px; max-height: none; margin: 0 auto; border-radius: var(--radius-md); }
+/* Home tile with a full-bleed cover image (CRN case): the picture is the whole tile, lifted slightly on hover */
+.tile__media--cover { background: #c9d3dc; }
+.tile__media--cover img { inset: 0; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; box-shadow: none; }
+.tile:hover .tile__media--cover img { transform: scale(1.02); }
+/* CRN cover: the update dialog is its own layer and floats gently over the contract view (lifts a bit more on hover) */
+.tile__media--cover img.tile__float {
+  inset: auto; top: 39.2%; left: 50%; width: 43.75%; height: auto; object-fit: fill;
+  border-radius: 6%; box-shadow: 0 22px 44px -14px rgba(20, 32, 43, .38);
+  animation: tile-float 6s ease-in-out infinite;
+  transition: translate .5s cubic-bezier(.2,.7,.2,1);
+}
+.tile:hover .tile__media--cover img.tile__float { translate: 0 -10px; }
+.tile:hover .tile__media--cover img:not(.tile__float) { transform: none; }
+@keyframes tile-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@media (prefers-reduced-motion: reduce) { .tile__media--cover img.tile__float { animation: none; } }
+
+
+/* CRN case: a lighter page. Soft spots of light across the whole background (they scroll with the page);
+   the grey cards stay flat, only the mockups inside them get a light shadow. */
+body.page-crn {
+  background:
+    radial-gradient(1000px 700px at 10% 3%, rgba(255, 255, 255, 1), transparent 70%),
+    radial-gradient(900px 680px at 94% 15%, rgba(221, 233, 248, .9), transparent 70%),
+    radial-gradient(950px 720px at 4% 36%, rgba(255, 255, 255, .95), transparent 70%),
+    radial-gradient(950px 700px at 97% 57%, rgba(255, 255, 255, .95), transparent 70%),
+    radial-gradient(900px 680px at 8% 79%, rgba(224, 235, 248, .9), transparent 70%),
+    radial-gradient(900px 600px at 90% 97%, rgba(255, 255, 255, .9), transparent 70%),
+    #f1f3f6;
+}
+.page-crn .crn-shot img,
+.page-crn .crn-video .cs-video { box-shadow: 0 1px 3px rgba(20, 32, 43, .06), 0 14px 32px -14px rgba(20, 32, 43, .22); }
+/* light shadows under the fact tiles and the screen cards (cards keep their flat fill) */
+.page-crn .crn-fact { box-shadow: 0 1px 2px rgba(20, 32, 43, .04), 0 10px 24px -16px rgba(20, 32, 43, .14); }
+/* What changed lifts gently out of the clean mockup and settles back (instead of marker notes).
+   Each piece is a crop of the same screen; boxes are % of the 1856×1175 screen. */
+.crn-hot { position: relative; display: block; width: 100%; max-width: 738px; margin: 0 auto; container-type: inline-size; }
+.crn-hot img { display: block; }
+.crn-pop {
+  position: absolute; pointer-events: none;
+  left: calc(var(--l) * 1%); top: calc(var(--t) * 1%); width: calc(var(--w) * 1%); height: calc(var(--h) * 1%);
+  transform-origin: 50% 50%;
+  /* plays once when the screen comes into view (≤ 5 s, WCAG 2.2.2) and again on hover / focus — see script.js */
+}
+.crn-hot.is-playing .crn-pop {
+  animation: crn-pop 3.6s cubic-bezier(.45, 0, .25, 1) var(--d, 0s) 1 both;
+}
+.crn-pop i {
+  position: absolute; inset: 0; border-radius: min(calc(var(--r, 8) * 100cqw / 1856), 999px);
+  background-image: var(--img); background-repeat: no-repeat;
+  background-size: calc(10000% / var(--w)) calc(10000% / var(--h));
+  background-position: calc(var(--l) * 100% / (100 - var(--w))) calc(var(--t) * 100% / (100 - var(--h)));
+}
+@keyframes crn-pop {
+  0%, 12%   { transform: none; filter: drop-shadow(0 0 0 rgba(20, 32, 43, 0)); }
+  30%, 52%  { transform: scale(var(--s, 1.08)); filter: drop-shadow(0 6px 10px rgba(20, 32, 43, .2)); }
+  72%, 100% { transform: none; filter: drop-shadow(0 0 0 rgba(20, 32, 43, 0)); }
+}
+@media (prefers-reduced-motion: reduce) { .crn-pop { animation: none; } }
+
+/* CRN page synced with Figma 4:127: header content 1208 wide (aligned with the 1216 cards), wider title,
+   bigger first screen, bigger edge-case pair, Full flow label inset like the card content */
+.page-crn .case-hero { max-width: calc(1208px + 2 * var(--gutter)); padding-left: var(--gutter); padding-right: var(--gutter); }
+.page-crn .cs-back { margin-bottom: 46px; }
+.page-crn .case-hero__eyebrow { line-height: 1.35; }
+.page-crn .case-hero h1 { max-width: 936px; line-height: 1.05; letter-spacing: -0.03em; }
+.page-crn .crn-facts { margin-top: clamp(40px, 5.6vw, 80px); }
+.page-crn .crn-psr { margin-top: clamp(40px, 5vw, 72px); }
+/* single screens: mockup 844×534 in a 1216×644 card (Figma 4:127) */
+.crn-gallery > .crn-shot { padding: clamp(20px, 3.8vw, 55px) clamp(16px, 6vw, 186px); }
+.crn-gallery > .crn-shot .crn-hot, .crn-gallery > .crn-shot img, .crn-video .cs-video { max-width: 844px; }
+.crn-pair .crn-shot img, .crn-pair .crn-hot { max-width: 558px; }
+.crn-phase--flow { max-width: 1216px; margin-left: auto; margin-right: auto; padding: 48px 0 12px 92px; }
+@media (max-width: 900px) { .crn-phase--flow { padding-left: var(--gutter); padding-top: 32px; } }
+
+/* Before / Now notes under each mockup: what was missing in the old UI and what the new design adds */
+.crn-note { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; max-width: 844px; margin: 32px auto 0; text-align: left; }
+.crn-note p { font-size: var(--text-sm); line-height: 1.55; color: var(--muted); }
+.crn-note p span { display: block; margin-bottom: 4px; font-size: var(--text-xs); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.crn-note__was span { color: var(--muted); }
+.crn-note__now { color: var(--ink) !important; }
+.crn-note__now span { color: var(--fix); }
+.crn-pair .crn-note { grid-template-columns: 1fr; margin-top: 24px; max-width: 558px; width: 100%; }
+@media (max-width: 600px) { .crn-note { grid-template-columns: 1fr; margin-top: 20px; } }
+.crn-note__foot { display: block; margin-top: 10px; font-size: var(--text-xs); line-height: 1.5; color: var(--muted); }
+
+/* Full flow video stands out: a navy card with a soft light spot, instead of the grey of the screen cards */
+.page-crn .crn-video {
+  background:
+    radial-gradient(900px 520px at 18% 0%, rgba(74, 116, 158, .55), transparent 70%),
+    radial-gradient(700px 480px at 92% 100%, rgba(12, 28, 44, .55), transparent 70%),
+    var(--navy);
+}
+.page-crn .crn-video .cs-video { box-shadow: 0 2px 6px rgba(0, 0, 0, .18), 0 28px 60px -22px rgba(0, 0, 0, .55); }
+
+
+/* the case study ends before "Next case": clear space so the suggestion reads as separate */
+.crn-next { margin-top: clamp(64px, 9vw, 128px); }
+
+/* Text field filters case (case-filters.html): both videos fill their grey card edge to edge —
+   their background is the card colour (--surface), so no frame or shadow is needed */
+.crn-gallery > .ff-media { padding: 0; overflow: hidden; position: relative; }
+.ff-media .cs-video { width: 100%; max-width: none; max-height: none; height: auto; margin: 0; border-radius: 0; box-shadow: none; }
+.page-crn .ff-media .cs-video { box-shadow: none; }
+.ff-media--path .cs-video { aspect-ratio: 1600 / 1682; }
+.ff-media--flow .cs-video { aspect-ratio: 1600 / 1200; width: 100%; }
+/* the path is nearly square: fit it in the window height, centred on the same grey */
+.ff-media--path .cs-video { width: auto; max-width: 100%; height: auto; max-height: calc(100vh - 96px); margin: 0 auto; }
+
+/* Flexible lead filtering (case-filters.html): a flat light page, no cloudy spots (she asked for it 2026-12-04;
+   Figma 544:27750 has the same single fill) */
+body.page-crn.page-ff { background: #eef2f7; }
+/* the screens board (Shot I) fills its card edge to edge, like the video */
+.ff-media--shot img, .page-crn .ff-media--shot img { display: block; width: 100%; max-width: none; height: auto; margin: 0; border-radius: 0; box-shadow: none; }
+
+/* Text field filters: proposal grid (shadcn/ui screens, Figma 569:25408) */
+.crn-gallery > .ff-prop { max-width: 1216px; margin-left: auto; margin-right: auto; padding: clamp(24px, 4.6vw, 56px); border-radius: var(--radius-xl); background: var(--surface); }
+.ff-prop__head { max-width: 640px; }
+.ff-prop__grid { list-style: none; margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 44px 24px; }
+.ff-prop__item img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 0 1px rgba(20, 32, 43, .06); background: #fff; }
+.ff-prop__item h3 { margin-top: 16px; font-size: var(--text-sm); font-weight: 600; line-height: 1.35; }
+.ff-prop__item p { margin-top: 6px; font-size: var(--text-sm); line-height: 1.5; color: var(--muted); }
+@media (max-width: 520px) { .ff-prop__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; } .ff-prop__item h3, .ff-prop__item p { font-size: 14px; } }
+.ff-prop h2 { font-size: var(--text-2xl); font-weight: 600; line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); max-width: none; }
+
+/* Before/after captions: the Now note is a white speech bubble whose notch points up at the screen (the screen shows Now);
+   Before sits beside it in a dashed, empty frame as the previous version that is not shown */
+.crn-note { align-items: stretch; }
+.crn-note p { margin: 0; padding: 16px 18px; border-radius: var(--radius-lg); }
+.crn-note__was { order: 1; border: 1px dashed #b9c1cb; background: transparent; }
+.crn-note__now { order: 2; position: relative; background: var(--surface-2); box-shadow: 0 1px 2px rgba(20,32,43,.06), 0 8px 24px -12px rgba(20,32,43,.18); }
+.crn-note__now::before { content: ""; position: absolute; top: -9px; left: 50%; width: 18px; height: 18px; margin-left: -9px; background: var(--surface-2); transform: rotate(45deg); border-radius: 3px 0 0 0; }
+@media (max-width: 600px) { .crn-note__now { order: 0; } .crn-note__was { order: 1; } }   /* stacked: Now goes first so its notch still points at the screen */
+
+/* Flexible lead filtering tile: dotted background + three screens as separate layers (Figma 698:59218, 522×435).
+   The stage keeps the Figma proportions in the middle of the 4:3 tile; each screen floats on its own beat
+   and they all lift a little on hover, like the CRN dialog. */
+.ff-tile { position: absolute; top: 0; bottom: 0; left: 50%; aspect-ratio: 522 / 435; translate: -50% 0; }
+.tile__media .ff-tile__card {
+  top: auto; left: auto; height: auto; width: 29%;
+  border-radius: 6%/2.8%; box-shadow: 0 4.6px 12.8px rgba(16, 24, 40, .07), 0 1px 2.75px rgba(16, 24, 40, .04);
+  animation: tile-float 6s ease-in-out infinite;
+  transition: translate .5s cubic-bezier(.2,.7,.2,1);
+}
+.tile__media .ff-tile__card--1 { left: 3.01%;  top: 16.99%; border-radius: 6%; animation-delay: -1s; }
+.tile__media .ff-tile__card--2 { left: 35.5%;  top: 8%;     animation-delay: -3s; animation-duration: 6.6s; }
+.tile__media .ff-tile__card--3 { left: 68.01%; top: 22%;    animation-delay: -5s; animation-duration: 5.6s; }
+.tile:hover .tile__media .ff-tile__card { transform: none; translate: 0 -10px; }
+.tile:hover .tile__media--ff > img { transform: none; }
+@media (prefers-reduced-motion: reduce) { .tile__media .ff-tile__card { animation: none; } }
+
+/* Custom roles case (draft): flat cool page like the filters case, numbered chapter titles between the
+   screen cards, and a single caption under each screen (label + one sentence, no Before/Now pair) */
+body.page-crn.page-roles { background: #eef2f7; }
+.cr-chapter { max-width: 1216px; width: 100%; margin: clamp(40px, 6vw, 88px) auto 0; padding: 0 clamp(0px, 2vw, 24px);
+  display: flex; align-items: baseline; gap: 16px; font-size: var(--text-xl, 28px); font-weight: 600; letter-spacing: -0.02em; color: var(--ink); line-height: 1.2; }
+.cr-chapter:first-child { margin-top: 0; }
+.cr-chapter span { font-size: var(--text-sm); font-weight: 600; letter-spacing: .08em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cr-cap { max-width: 844px; margin: 28px auto 0; font-size: var(--text-sm); line-height: 1.6; color: var(--ink); text-align: left; }
+.cr-cap span { display: block; margin-bottom: 6px; font-size: var(--text-xs); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 600px) { .cr-cap { margin-top: 18px; } }
+
+/* Leads table & bulk actions page (case-leads-table.html): lead line under the title, the video (player shared with
+   the case pages), then the text description of the video next to the brief I gave Claude (collapsed, opens in place) */
+.ai-lead { max-width: 720px; margin-top: 20px; font-size: var(--text-xl); line-height: var(--leading-snug); letter-spacing: -0.02em; color: var(--ink); }
+.ai-video { background: #fff; }   /* same white as the video's dotted paper, so the whole shot reads as one sheet */
+.ai-video .cs-video { height: auto; max-height: none; }
+.ai-wrap { padding: 0; }
+.ai-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); margin-top: 48px; align-items: start; }
+.ai-steps { color: var(--muted); padding-left: 22px; line-height: 1.6; }
+.ai-steps li + li { margin-top: 8px; }
+.ai-brief { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg); }
+.ai-brief summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 14px 22px;
+  font-size: var(--text-lg); font-weight: 600; cursor: pointer; list-style: none; border-radius: var(--radius-lg);
+}
+.ai-brief summary::-webkit-details-marker { display: none; }
+.ai-brief summary::after {
+  content: ""; flex: none; width: 10px; height: 10px; margin-right: 4px;
+  border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); rotate: 45deg; translate: 0 -3px; transition: rotate .2s, translate .2s;
+}
+.ai-brief[open] summary::after { rotate: 225deg; translate: 0 3px; }
+.ai-brief summary:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.ai-brief__body { padding: 4px 22px 24px; font-size: var(--text-sm); line-height: 1.6; color: var(--muted); }
+.ai-brief__body p + p, .ai-brief__body p + ol, .ai-brief__body p + ul, .ai-brief__body ol + p, .ai-brief__body ul + p { margin-top: 12px; }
+.ai-brief__body ol, .ai-brief__body ul { padding-left: 20px; margin-top: 6px; }
+.ai-brief__body li + li { margin-top: 4px; }
+.ai-brief__body b { color: var(--ink); }
+@media (max-width: 900px) { .ai-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .ai-brief summary::after { transition: none; } }
+/* the brief asks for a 44×44 px hit area on every screen size (the case pages shrink it to 36 below 720px) */
+@media (max-width: 720px) { .page-ai .cs-vctl { width: 44px; height: 44px; } .page-ai .cs-vctl svg { width: 20px; height: 20px; } .page-ai .cs-vbar { right: 64px; } }
+
+/* Leads table tile: the Change stage panel is its own layer and floats gently over the table (like the CRN dialog).
+   Position and size come from the Figma tile frame (panel 360×297 at 620,600 on 1600×1200). */
+.tile__media--leads { background: #fff; }
+.tile__media--cover img.tile__float--leads {
+  top: 50%; left: 38.75%; width: 22.5%; border-radius: 4.44% / 5.39%;
+  box-shadow: 0 18px 36px -12px rgba(16, 24, 40, .35), 0 4px 10px -4px rgba(16, 24, 40, .18);
+}
+/* the leads video is the whole card: no inner padding, so the dotted white sheet runs edge to edge */
+.crn-gallery > .ai-video { padding: 0; overflow: hidden; position: relative; border-radius: var(--radius-lg); }   /* 24 px like the slider cards below */
+.crn-gallery > .ai-video .cs-video { max-width: none; width: 100%; }
+
+/* Leads page: still shots fill their card edge to edge (the dotted sheet is part of the image), captions sit under them */
+.crn-gallery > .ai-shot { padding: 0; overflow: hidden; background: #fff; }
+.crn-gallery > .ai-shot img { max-width: none; width: 100%; border-radius: 0; }
+.page-ai .crn-gallery > .cr-cap { max-width: 1216px; margin: 20px auto 0; }
+.page-ai .crn-gallery > .cr-chapter { max-width: 1216px; }
+
+/* Working before/after slider (leads page): white dotted sheet like the shots, the two layers stacked in a card;
+   the original sits on top and is cut at --x, the handle follows. 44 px handle, keyboard focus ring. */
+.crn-gallery > .ba { max-width: 1216px; width: 100%; margin-left: auto; margin-right: auto; }   /* one big shot, no dotted sheet */
+.ba__stage { position: relative; border-radius: var(--radius-lg); overflow: hidden; touch-action: pan-y; cursor: ew-resize; user-select: none;
+  background: #fff; }   /* like the animation shot above: white, no border, no shadow; --radius-lg because the card is shorter (1236×667 vs 4:3), so the corners keep the same proportion as the 4:3 shots (40 px) */
+.ba__img { display: block; width: 100%; height: auto; pointer-events: none; }
+.ba__before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+.ba__line { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; translate: -50% 0; background: #fff; box-shadow: 0 0 8px rgba(16, 24, 40, .25); pointer-events: none; }
+.ba__handle { position: absolute; top: 50%; left: var(--x); translate: -50% -50%; width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center; background: #fff; color: #344054; border: 1px solid #eaecf0; box-shadow: 0 6px 16px -2px rgba(16, 24, 40, .22); cursor: grab; }
+.ba__handle:active { cursor: grabbing; }
+.ba__handle:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+
+/* VARIANT page (case-leads-table-variant.html), mirrors Figma 894:142803: a white dotted sheet (dots the size they
+   have in the main animation on the page: r 1px every 19.4px); the real Claude screenshot small at the top right so the
+   whole brief shows above the table; the table animation lies on top, lower left */
+.page-ai-v2 .crn-gallery > .ai-row { max-width: 1216px; width: 100%; margin-left: auto; margin-right: auto; position: relative; display: block;
+  padding: 0; border-radius: var(--radius-xl); overflow: hidden;
+  background: #fff radial-gradient(#d1d5da 1px, transparent 1.3px) 0 0 / 19.4px 19.4px; }
+.page-ai-v2 .ai-row .ai-video { position: relative; z-index: 1; width: 71.9%; margin: 15% 0 3.95% 3.95%; padding: 0; overflow: hidden;
+  border-radius: 12px; background: #fff; border: 1px solid #eaeaea;
+  box-shadow: 0 40px 90px -24px rgba(16, 24, 40, .30), 0 10px 28px -8px rgba(16, 24, 40, .12); }
+.page-ai-v2 .ai-row .ai-video .cs-video { width: 100%; height: auto; aspect-ratio: auto; max-width: none; max-height: none; }
+.page-ai-v2 .ai-claude { position: absolute; z-index: 0; top: 4.2%; right: 3.95%; width: 31.25%; margin: 0;
+  border-radius: 14px; overflow: hidden; background: #262624; box-shadow: 0 24px 60px -20px rgba(16, 24, 40, .25); }
+.page-ai-v2 .ai-claude img { display: block; width: 100%; height: auto; }
+
+.page-ai-v2 .ai-brief-text { position: absolute; z-index: 0; top: 3.6%; right: 3.95%; width: 36.8%; margin: 0; padding-left: 1.3em;
+  font-size: clamp(8px, .73vw, 10.5px); line-height: 1.52; color: #344054; list-style: disc; overflow-wrap: anywhere; }
+
+/* the handle is drawn small (32 px) but the whole picture is the drag target, and keyboard focus still shows a ring;
+   a transparent ring keeps a 44 px touch target around the small knob */
+.ba__handle::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
+.crn-gallery > .ba + .ba,
+.crn-gallery > * + .ba,
+.crn-gallery > :is(.crn-shot, .crn-pair, .cs-media) + :is(.crn-shot, .crn-pair, .cs-media, .ba) { margin-top: 20px; }   /* one gap between shots on every case page: 20 px */
+
+/* Leads page: every shot sits 102 px from the page edges (Figma 1440 frame: x 102, width 1236);
+   the side gap scales down with the window and never drops under the page gutter */
+.page-ai .crn-gallery > .crn-shot,
+.page-ai .crn-gallery > .ba { max-width: none; width: auto; margin-left: max(4px, calc(7.08vw - 12px), calc((100vw - 1440px) / 2 + 90px)); margin-right: max(4px, calc(7.08vw - 12px), calc((100vw - 1440px) / 2 + 90px)); }   /* .stack already pads 12 px */

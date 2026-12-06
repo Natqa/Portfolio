@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custom roles — Natalia Mrozik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=231">
+</head>
+<body class="page-crn page-roles">
+
+  <nav class="nav" aria-label="Main">
+    <a href="index.html" class="nav__avatar" aria-label="Home"><img src="assets/avatar.jpg" alt="Natalia Mrozik"></a>
+    <a href="index.html#work" class="nav__link">Work</a>
+    <a href="index.html#about" class="nav__link">About</a>
+    <a href="#" class="nav__link nav__link--hide-sm">Resume</a>
+    <a href="#contact" class="nav__cta">Let's talk
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </nav>
+
+  <!-- DRAFT (2026-12-04) built from Figma section 578:77980 "2.0 Custom Role Creator/Permissions".
+       Copy in [square brackets] is a placeholder to confirm or fill in. Same layout as the CRN case:
+       facts, Problem / Solution / Result, then the screens in big grey cards with a one-line caption. -->
+  <header class="wrap case-hero">
+    <a class="cs-back" href="index.html#work">← All work</a>
+    <p class="case-hero__eyebrow">Field sales platform</p>
+    <h1>Custom roles: giving admins control without&nbsp;the&nbsp;fear</h1>
+
+    <ul class="crn-facts" aria-label="Project facts">
+      <li class="crn-fact"><svg class="crn-fact__ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M6 21v-1a6 6 0 0 1 12 0v1"/></svg><span class="crn-fact__key">Role</span><span class="crn-fact__val">UX Designer</span></li>
+      <li class="crn-fact"><svg class="crn-fact__ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="crn-fact__key">Team</span><span class="crn-fact__val">[Product Team]</span></li>
+      <li class="crn-fact crn-fact--wide"><svg class="crn-fact__ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg><span class="crn-fact__key">Scope</span><span class="crn-fact__chips"><span>Information architecture</span><span>User flows</span><span>Edge cases</span><span>UI Design</span></span></li>
+      <li class="crn-fact"><svg class="crn-fact__ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span class="crn-fact__key">Platform</span><span class="crn-fact__val">Web application</span></li>
+      <li class="crn-fact"><svg class="crn-fact__ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span class="crn-fact__key">Year</span><span class="crn-fact__val">[Year]</span></li>
+    </ul>
+
+    <div class="cs-cols crn-psr">
+      <div class="cs-col"><h2>Problem</h2><p>Every account had the&nbsp;same three system roles: Super Admin, Manager and&nbsp;Sales&nbsp;Rep. [Teams that needed anything in&nbsp;between had to&nbsp;ask support, or&nbsp;give people more access than they needed.] Permissions are risky to&nbsp;change: one wrong setting can show a&nbsp;rep someone else's leads or&nbsp;let them export the&nbsp;whole database.</p></div>
+      <div class="cs-col"><h2>Solution</h2><p>A&nbsp;role creator that admins can use on&nbsp;their own. Permissions are grouped into six areas that match how admins think about their team, each one explained in&nbsp;plain language. Settings that depend on&nbsp;each other are nested, so a&nbsp;role can't end up half-configured. Before rolling a&nbsp;role out, the&nbsp;admin can preview the&nbsp;app exactly as&nbsp;that role sees it.</p></div>
+      <div class="cs-col"><h2>Result</h2><p>[Admins set up roles that fit their teams without contacting support. Add a&nbsp;number if you have one: fewer support tickets, faster onboarding, or&nbsp;how many accounts created a&nbsp;custom role.]</p></div>
+    </div>
+  </header>
+
+  <main class="stack crn-gallery" style="margin-top: 56px">
+    <!-- Shot B from Figma 714:59801: the AI Capabilities card (AI Chat on, Perform Actions off), no captions -->
+    <figure class="cs-media crn-shot ff-media ff-media--shot reveal">
+      <img src="assets/roles-shot.jpg?v=1" alt="AI Capabilities settings for a role: AI Chat on, Perform Actions nested under it and off, Next Best Action on, Enable MCP Access on" width="1600" height="1200">
+    </figure>
+    <!-- Figma storyboard 725:60864 rendered by tools/roles-ai-toggle.swift: full screen → focus on the card →
+         click AI Chat → Perform Actions becomes enabled. No captions, no loop. -->
+    <figure class="cs-media cs-media--video cs-media--ctl crn-shot ff-media ff-media--flow reveal">
+      <video class="cs-video" src="assets/roles-ai-toggle.mp4?v=2" poster="assets/roles-ai-toggle-poster.jpg?v=2" muted playsinline preload="metadata" aria-label="The Create role screen with AI Assistant off and Take Actions disabled; the AI Capabilities card is brought into focus, AI Assistant is switched on, Take Actions becomes available and the Save button turns active"></video>
+      <button class="cs-vctl" type="button" aria-label="Pause video" aria-pressed="false">
+        <svg class="cs-vctl__pause" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg>
+        <svg class="cs-vctl__play" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+      </button>
+      <div class="cs-vbar">
+        <input class="cs-vbar__range" type="range" min="0" max="1000" step="1" value="0" aria-label="Video position">
+        <span class="cs-vbar__time" aria-hidden="true">0:00 / 0:00</span>
+      </div>
+    </figure>
+
+    <h2 class="cr-chapter reveal"><span>01</span>Start from what's already there</h2>
+    <figure class="crn-shot reveal"><img src="assets/roles-01.jpg?v=1" alt="Permissions page with the Roles table: three System roles with user counts, copy, preview and edit actions, and the tooltip “You can create up to 10 roles”" width="1440" height="1024" loading="lazy"><figcaption class="cr-cap"><span>Roles overview</span>System and&nbsp;custom roles sit in&nbsp;one table with the&nbsp;number of&nbsp;users on&nbsp;each, so the&nbsp;admin sees who a&nbsp;change will affect. Every role can be copied, previewed or&nbsp;edited from its row.</figcaption></figure>
+    <figure class="crn-shot reveal"><img src="assets/roles-05.jpg?v=1" alt="Create role form filled in from a copy, with the title “Manager copy” and the toast “New Role created”" width="1440" height="1024" loading="lazy"><figcaption class="cr-cap"><span>Copy a&nbsp;role</span>Most new roles are a&nbsp;small variation of&nbsp;an&nbsp;existing one. Copying brings over all the&nbsp;settings, so the&nbsp;admin only changes what's different instead of&nbsp;going through every switch.</figcaption></figure>
+
+    <h2 class="cr-chapter reveal"><span>02</span>Make every permission understandable</h2>
+    <figure class="crn-shot reveal"><img src="assets/roles-02.jpg?v=1" alt="Create role, Records &amp; Activities tab with Record Level Visibility off: View, Create, Update and Delete set by territory or assignment, with a tooltip explaining that records are visible based on territories" width="1440" height="1024" loading="lazy"><figcaption class="cr-cap"><span>Records &amp; activities</span>Access to&nbsp;records is&nbsp;set per&nbsp;action: view, create, update and&nbsp;delete. The&nbsp;options use the&nbsp;team's own words, like “Within assigned territories” or&nbsp;“Assigned to&nbsp;user”. A&nbsp;tooltip explains why the&nbsp;account works this way and&nbsp;who to&nbsp;contact to&nbsp;change&nbsp;it.</figcaption></figure>
+    <figure class="crn-shot reveal"><img src="assets/roles-03.jpg?v=1" alt="Same tab with Record Level Visibility on: separate tabs for Account, Opportunity and Contact" width="1440" height="1024" loading="lazy"><figcaption class="cr-cap"><span>Record level visibility</span>Accounts that need more detail can switch on&nbsp;record level visibility and&nbsp;set access separately for&nbsp;each record type. Everyone else keeps the&nbsp;simpler form.</figcaption></figure>
+
+    <h2 class="cr-chapter reveal"><span>03</span>Decide what AI can see, and&nbsp;what it can do</h2>
+    <figure class="crn-shot reveal"><img src="assets/roles-04.jpg?v=1" alt="AI Capabilities tab: AI Chat on, Perform Actions nested under it and off, Next Best Action on, Enable MCP Access on" width="1440" height="1024" loading="lazy"><figcaption class="cr-cap"><span>AI capabilities</span>Asking the&nbsp;AI about records and&nbsp;letting it act on&nbsp;the&nbsp;user's behalf are two separate permissions. “Perform Actions” sits under AI&nbsp;Chat and&nbsp;only works when chat is&nbsp;on, so a&nbsp;role can read with AI without being able to&nbsp;change data through&nbsp;it.</figcaption></figure>
+
+    <h2 class="cr-chapter reveal"><span>04</span>Make the&nbsp;risky moments safe</h2>
+    <figure class="crn-shot reveal"><img src="assets/roles-06.jpg?v=1" alt="Remove Role dialog: 3 users are assigned to this role, with a required “Reassign users to” dropdown listing Sales Rep, Manager and Admin" width="1440" height="1024" loading="lazy"><figcaption class="cr-cap"><span>Remove a&nbsp;role</span>A&nbsp;role with people in&nbsp;it can't simply disappear. The&nbsp;dialog says how many users are assigned and&nbsp;asks where to&nbsp;move them before the&nbsp;role is&nbsp;removed, so nobody is&nbsp;left without access.</figcaption></figure>
+    <figure class="crn-shot reveal"><img src="assets/roles-07.jpg?v=1" alt="Roles table at the limit of 10 roles, with Create new role disabled" width="1440" height="1372" loading="lazy"><figcaption class="cr-cap"><span>Role limit</span>The&nbsp;limit of&nbsp;10 roles is&nbsp;stated up&nbsp;front in&nbsp;the&nbsp;tooltip next to&nbsp;Roles. When it's reached, Create new role is&nbsp;disabled. [Why 10? Add the&nbsp;reason here.]</figcaption></figure>
+
+    <h2 class="cr-chapter reveal"><span>05</span>See it before your team does</h2>
+    <figure class="crn-shot reveal"><img src="assets/roles-08.jpg?v=1" alt="Preview mode: the app's home screen seen as a Sales Rep, with a yellow banner “You're viewing the application as a Sales Rep” and a Close button" width="1444" height="1028" loading="lazy"><figcaption class="cr-cap"><span>Preview mode</span>The&nbsp;admin can open the&nbsp;app as&nbsp;any role and&nbsp;check what that person will see. A&nbsp;banner across the&nbsp;top makes it clear that this is&nbsp;a&nbsp;preview, and&nbsp;one click returns to&nbsp;the&nbsp;admin's own view.</figcaption></figure>
+  </main>
+
+  <div class="stack crn-next">
+    <a class="next reveal" href="case-sales.html">
+      <div>
+        <p class="label">Next case</p>
+        <h3>From search to&nbsp;leads: bulk lead creation</h3>
+      </div>
+      <span class="next__arrow"><svg width="22" height="22" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m0 0L9 4m4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+  </div>
+
+  <!-- CONTACT: the last navy card, followed only by the credits line. "Let's talk!" on top; right under it my e-mail
+       (click copies) and LinkedIn as plain text links; on the right, level with them: where and when I am (live clock) -->
+  <section class="section section--navy contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact__grid reveal">
+      <!-- the hero logo above the title, drawing itself in (same stroke mask as the hero) when the card comes into view -->
+      <svg class="contact__logo" viewBox="0 0 125.6 79.1" aria-hidden="true"><defs><mask id="contact-logo-draw" maskUnits="userSpaceOnUse" x="-10" y="-10" width="146" height="100"><path class="contact__logo-line" d="M3.2,9.3C3.8,8.8 5.4,7.2 7,6.5C8.6,5.8 10.6,5 12.6,5C14.6,5 16.9,5.5 19,6.5C21.1,7.5 23.3,8.9 25,11C26.7,13.1 28.1,16 29,19C29.9,22 30.5,25.8 30.5,29C30.5,32.2 30.1,35.3 29,38C27.9,40.7 26.1,43.5 24,45C21.9,46.5 18.8,47.2 16.5,47C14.2,46.8 11.6,45.5 10.5,43.5C9.4,41.5 9.6,37.9 9.8,35C10.1,32.1 10.8,28.8 12,26C13.2,23.2 15.2,20.4 17,18C18.8,15.6 20.8,13.2 23,11.5C25.2,9.8 27.8,8.4 30,7.5C32.2,6.6 34,6.2 36,6C38,5.8 39.8,6 42,6.5C44.2,7 46.8,7.6 49,9C51.2,10.4 53.3,12.5 55,15C56.7,17.5 58.1,21 59,24C59.9,27 60.4,29.7 60.5,33C60.6,36.3 60.3,40.3 59.5,44C58.7,47.7 57.2,52.2 55.5,55C53.8,57.8 51.1,60.4 49,61C46.9,61.6 44.2,60.5 43,58.5C41.8,56.5 41.3,52.4 41.5,49C41.7,45.6 42.8,41.7 44,38C45.2,34.3 47,30.3 49,27C51,23.7 53.7,20.3 56,18C58.3,15.7 60.7,14.1 63,13C65.3,11.9 67.8,11.7 70,11.5C72.2,11.3 73.8,11.6 76,12C78.2,12.4 80.8,12.5 83,14C85.2,15.5 87.3,18.2 89,21C90.7,23.8 92.2,27.5 93,31C93.8,34.5 94.1,38.2 94,42C93.9,45.8 93.5,50 92.5,54C91.5,58 89.8,62.6 88,66C86.2,69.4 83.5,73.7 81.5,74.5C79.5,75.3 77.2,73.1 76,71C74.8,68.9 74.4,65.5 74.5,62C74.6,58.5 75.4,53.8 76.5,50C77.6,46.2 79.1,42.3 81,39C82.9,35.7 85.7,32.4 88,30C90.3,27.6 92.8,25.8 95,24.5C97.2,23.2 98.9,22.4 101,22C103.1,21.6 105.5,21.7 107.5,22C109.5,22.3 111.3,22.7 113,24C114.7,25.3 116.4,27.3 117.5,30C118.6,32.7 119.2,36.7 119.5,40C119.8,43.3 119.7,46.8 119.5,50C119.3,53.2 118.7,57.5 118.5,59" pathLength="1"/></mask></defs><path class="contact__logo-fill" mask="url(#contact-logo-draw)" d="M114.6,18.3c-5.5-2.3-11.8-1.2-18.2,3.1-2.1-4.6-5.4-8.9-10.5-12.3-.4-.3-.9-.5-1.3-.8,0,0,0,0,0,0-.9-.4-1.7-.8-2.6-1.1-.1,0-.2,0-.3-.1-.3,0-.6-.2-1-.2-.1,0-.3,0-.4,0-.4,0-.8-.1-1.2-.2-.2,0-.4,0-.6,0-.3,0-.5,0-.8,0-.2,0-.4,0-.6,0-.4,0-.8,0-1.2,0-.1,0-.2,0-.4,0-.4,0-.8,0-1.2.1,0,0-.2,0-.2,0-4.3.6-8.8,2.6-13.3,5.9-2.8-4.8-6.8-8.4-12.1-9.9-7.2-2-14.4-.4-20.8,3.4-1.2-1.2-2.6-2.2-4.1-3C14.6-1.9,6.2-.8,0,6.3l6.4,5.6c3.6-4,7.7-4.5,13.3-1.4.4.2.8.4,1.1.7-6.7,6-11.9,14.1-14,21.3-3.2,10.8,1.2,16.4,6.4,18,7.5,2.4,14.7-2.1,18.8-11.6,3.4-8,3.9-18,.6-25.9,4.4-2.5,9.2-3.5,13.8-2.3,3.4,1,6,3.7,7.9,7.5-1,1.1-2.1,2.3-3.1,3.5h0c-3.2,3.8-6.1,8.1-8.5,12.6-2.8,5.2-7,15.1-4.5,22.7,1,3,3.9,8,12.2,8.1,0,0,.1,0,.2,0,7.3,0,12.9-7.9,14.8-21.2,1.1-7.8.8-16.1-1.3-23.3.3-.3.7-.5,1-.8,3.4-2.6,7.9-5.2,12-5,0,0,0,0,0,0,.3,0,.6,0,.9.1,0,0,.1,0,.2,0,.6.1,1.3.3,1.9.6,0,0,0,0,.1,0,.3.1.6.3.9.5.8.5,1.6,1.1,2.3,1.7.1.1.3.2.4.4.2.2.3.3.5.5.3.3.6.6.8.9,0,0,0,0,.1.1,1.9,2.1,3.2,4.6,4.1,7.4-11.7,12-21.7,33.7-17.5,44.8,1.7,4.4,5.3,6.9,10.2,7.1.1,0,.2,0,.3,0,2.2,0,4.3-1,6.3-2.8,4-3.8,7.3-11.6,9.3-19.5h0c.9-3.7,1.7-7.8,1.8-12.1,0-.3,0-.7,0-1,0,0,0-.1,0-.2s0-.1,0-.2c0-4.3-.1-8.9-.9-13.3,3.5-2.8,8.3-5.6,12.4-3.9,5,2.1,7.8,17.7,3.9,33.1l.9.2h7.7c3.7-16.8,1.3-36.8-9.3-41.2ZM24.2,35.6c-.8,1.9-3.9,8.2-8.4,6.8-2.6-.8-1.3-5.9-.8-7.5,1.6-5.5,5.5-11.7,10.5-16.5,1.5,5.3.9,11.9-1.3,17.2ZM57,42.8c-1.3,9-4.6,13.9-6.4,13.9h0c-3.5,0-4-1.5-4.3-2.3-2-5.8,3.6-17.4,10.8-26.3.7,4.7.7,9.8,0,14.7ZM82.3,70.6c-1.7-.1-2.1-.8-2.4-1.6-2.1-5.5,2.9-19.8,11.3-30.8,0,1.3.1,2.8.1,4.3,0,.3,0,.7,0,1s0,.1,0,.2c0,.4,0,.9,0,1.3,0,.2,0,.4,0,.6,0,.2,0,.5,0,.7,0,.5,0,1.1-.2,1.6,0,0,0,0,0,0-.1,1.1-.3,2.2-.5,3.3,0,0,0,0,0,.1,0,.3-.1.7-.2,1-.3,1.5-.7,3-1.1,4.4h0c-2,7.1-5.1,12.9-6.9,13.8Z"/></svg>
+      <h2 class="contact__title" id="contact-title">Let's talk!</h2>
+      <div class="contact__body">
+        <p class="contact__place">Gdańsk, PL<br><time data-clock-live="Europe/Warsaw" aria-live="off">local time</time></p>
+        <div class="contact__links">
+          <button class="contact__link" data-copy="natalia.mrozik.93@gmail.com" aria-label="Copy e-mail natalia.mrozik.93@gmail.com"><span>natalia.mrozik.93@gmail.com</span> <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a2 2 0 0 1 2-2h11"/></svg></button>
+          <a class="contact__link" href="#" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quiet credits line under the last card -->
+  <footer class="footer">
+    <span>© 2026 Natalia Mrozik</span>
+    <p class="footer__credit">Designed with&nbsp;Claude, with&nbsp;a&nbsp;little help from&nbsp;Figma 😊</p>
+    <a class="footer__top" href="#">Back to&nbsp;top ↑</a>
+  </footer>
+
+  <script src="script.js?v=47"></script>
+  <script src="case-sales.js?v=6"></script>
+</body>
+</html>

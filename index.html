@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=89">
+  <link rel="stylesheet" href="styles.css?v=231">
 </head>
 <body>
 
@@ -44,7 +44,10 @@
       </g>
     </svg>
     <div class="wrap hero__main">
-      <p class="hero__status">Available for work</p>
+      <div class="hero__badges">
+        <p class="hero__status">Available for&nbsp;work</p>
+        <p class="hero__status hero__status--plain">5+ years of&nbsp;experience</p>
+      </div>
       <h1 class="hero__title">Product Designer who turns complexity into <em>clarity</em>.</h1>
     </div>
   </header>
@@ -54,16 +57,26 @@
     <div class="wrap work-sticky">
       <div class="work-head reveal">
         <div>
-          <h2 id="work-title">The decisions behind<br>what you see on the screen</h2>
+          <h2 id="work-title">Different challenges,<br>thoughtful solutions</h2>
         </div>
       </div>
 
       <div class="carousel reveal">
       <div class="projects" id="projects" role="region" aria-roledescription="carousel" aria-labelledby="work-title" tabindex="0">
+        <a class="tile" href="case-leads-table.html">
+          <div class="tile__media tile__media--full tile__media--video tile__media--leads">
+            <video src="assets/leads-bulk-tile.mp4?v=5" poster="assets/leads-bulk-tile-poster.jpg?v=5" muted loop playsinline autoplay preload="metadata" aria-label="Recording of the leads table: two rows are selected, the bulk bar appears, Change stage opens the stages, Lost asks for a reason, and both rows move to Lost"></video>
+          </div>
+          <div class="tile__meta">
+            <h3>Rethinking table interactions &amp; bulk&nbsp;actions</h3>
+            <span>Web</span>
+          </div>
+        </a>
+
         <a class="tile" href="case-sales.html">
           <div class="tile__media tile__media--sky tile__media--video">
-            <span class="tile__tag">Case study</span>
-            <video src="assets/sales-tile.mp4" poster="assets/sales-tile-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Animated preview: searching on the map, fixes 1 to 4 appear in turn"></video>
+            <span class="tile__tag">Case study · 4 mini cases</span>
+            <video src="assets/sales-tile.mp4?v=3" poster="assets/sales-tile-poster.jpg?v=3" muted loop playsinline autoplay preload="metadata" aria-label="Recording of the app: select all places, pick Create new leads, confirm the summary, and 7 leads are created"></video>
           </div>
           <div class="tile__meta">
             <h3>From search to leads: bulk lead creation</h3>
@@ -71,10 +84,27 @@
           </div>
         </a>
 
+        <a class="tile" href="case-filters.html">
+          <div class="tile__media tile__media--full tile__media--ff">
+            <img src="assets/field-name-tile-bg.jpg?v=1" alt="Three screens of the Field Name filter: typing a value, the condition sheet, and the Filters list with the summary" width="1044" height="870">
+            <!-- the three screens are their own layers and float gently, each on its own beat (like the CRN dialog) -->
+            <div class="ff-tile" aria-hidden="true">
+              <img class="ff-tile__card ff-tile__card--1" src="assets/field-name-tile-card-1.jpg?v=1" alt="" width="606" height="617">
+              <img class="ff-tile__card ff-tile__card--2" src="assets/field-name-tile-card-2.jpg?v=1" alt="" width="606" height="1313">
+              <img class="ff-tile__card ff-tile__card--3" src="assets/field-name-tile-card-3.jpg?v=1" alt="" width="606" height="1313">
+            </div>
+          </div>
+          <div class="tile__meta">
+            <h3>Flexible lead filtering</h3>
+            <span>Mobile</span>
+          </div>
+        </a>
+
         <a class="tile" href="case-insurance.html">
-          <div class="tile__media tile__media--dusk">
+          <div class="tile__media tile__media--cover">
             <span class="tile__tag">Case study</span>
-            <img src="assets/ins-flow-1.jpg" alt="Web screens of the CRN update workflow">
+            <img src="assets/crn-cover-base.jpg?v=2" alt="Contract view with the update dialog in front: a validated reference number, both dates filled in and Confirm active" width="1600" height="1200">
+            <img class="tile__float" src="assets/crn-cover-dialog.png?v=2" alt="" width="900" height="900" aria-hidden="true">
           </div>
           <div class="tile__meta">
             <h3>Reducing errors in a compliance-critical workflow</h3>
@@ -82,27 +112,7 @@
           </div>
         </a>
       
-        <a class="tile" href="case-sales.html">
-          <div class="tile__media tile__media--sky tile__media--video">
-            <span class="tile__tag">Case study</span>
-            <video src="assets/sales-tile.mp4" poster="assets/sales-tile-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Animated preview: searching on the map, fixes 1 to 4 appear in turn"></video>
-          </div>
-          <div class="tile__meta">
-            <h3>From search to leads: bulk lead creation</h3>
-            <span>Mobile</span>
-          </div>
-        </a>
 
-        <a class="tile" href="case-insurance.html">
-          <div class="tile__media tile__media--dusk">
-            <span class="tile__tag">Case study</span>
-            <img src="assets/ins-flow-1.jpg" alt="Web screens of the CRN update workflow">
-          </div>
-          <div class="tile__meta">
-            <h3>Reducing errors in a compliance-critical workflow</h3>
-            <span>Web</span>
-          </div>
-        </a>
       </div>
       <div class="carousel__status" hidden>
         <div class="carousel__dots" role="group" aria-label="Carousel position"></div>
@@ -118,8 +128,10 @@
       <div class="about__photo reveal"><img src="assets/portrait.jpg" alt="Portrait of Natalia Mrozik" width="800" height="1200" loading="lazy"></div>
       <div class="about__body reveal">
         <div class="about__text">
-          <p>Hi, I'm Natalia — a product designer with both technical and artistic roots. My background has shaped the way I approach digital products — with an eye for detail, a structured mindset, and a curiosity for how things work.</p>
-          <p>Outside of design, I love capturing the beauty of the world through my analog camera. I also enjoy staying active and lately, I've been working on improving my padel skills.</p>
+          <p>I&nbsp;believe that what defines a&nbsp;designer isn't what they design or&nbsp;the&nbsp;tools they use, but how they think and&nbsp;approach <span style="white-space:nowrap">problem-solving</span>.</p>
+          <p>Before moving into digital product design, I&nbsp;studied at&nbsp;both a&nbsp;technical university and&nbsp;an&nbsp;art academy. Over the&nbsp;years, the&nbsp;areas I've worked in&nbsp;and&nbsp;the&nbsp;tools I've used have changed, but my&nbsp;approach to&nbsp;design has remained the&nbsp;same.</p>
+          <p>What interests me most is&nbsp;the&nbsp;process of&nbsp;finding the&nbsp;right solution. I&nbsp;start by&nbsp;understanding the&nbsp;problem and&nbsp;its context, because that's what helps me identify the&nbsp;right direction. Sometimes it means simplifying a&nbsp;process, other times finding a&nbsp;completely new approach. The most rewarding moment for me is&nbsp;when all the&nbsp;pieces start to&nbsp;fall into place.</p>
+          <p>Outside of&nbsp;design, I&nbsp;love capturing the&nbsp;world around me through analog photography and&nbsp;staying active. Lately, I've been particularly enjoying improving my&nbsp;padel skills.</p>
         </div>
         <a class="btn btn--outline" href="#">
           View resume
@@ -129,8 +141,8 @@
     </div>
   </section>
 
-  <!-- CONTACT: the last navy card, followed only by the credits line. "Let's talk!" on top; under it, on the
-       right: where and when I am (live clock), then my e-mail (click copies) and LinkedIn as plain text links -->
+  <!-- CONTACT: the last navy card, followed only by the credits line. "Let's talk!" on top; right under it my e-mail
+       (click copies) and LinkedIn as plain text links; on the right, level with them: where and when I am (live clock) -->
   <section class="section section--navy contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap contact__grid reveal">
       <!-- the hero logo above the title, drawing itself in (same stroke mask as the hero) when the card comes into view -->
@@ -149,11 +161,11 @@
   <!-- Quiet credits line under the last card -->
   <footer class="footer">
     <span>© 2026 Natalia Mrozik</span>
-    <p class="footer__credit">Designed with Claude, with a little help from Figma 😊</p>
+    <p class="footer__credit">Designed with&nbsp;Claude, with&nbsp;a&nbsp;little help from&nbsp;Figma 😊</p>
     <a class="footer__top" href="#">Back to top ↑</a>
   </footer>
 
-  <script src="script.js?v=43"></script>
+  <script src="script.js?v=49"></script>
   <script>
     // Tile preview videos: no autoplay for people who prefer reduced motion
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.tile__media--video video').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });

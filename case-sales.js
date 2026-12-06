@@ -2,10 +2,50 @@
 
 // Videos (full flow, After shot): plays muted while it is on screen, pauses when it leaves; with reduced motion it
 // shows the native controls instead of playing by itself
+// A video with its own play/pause button (the full flow) stays paused once the user pauses it.
 document.querySelectorAll('.cs-video').forEach((v) => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.controls = true; return; }
+  const btn = v.parentElement.querySelector('.cs-vctl');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let userPaused = calm;
+  const sync = () => {
+    if (!btn) return;
+    btn.classList.toggle('is-paused', v.paused);
+    btn.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video');
+    btn.setAttribute('aria-pressed', String(v.paused));
+  };
+  v.addEventListener('play', sync); v.addEventListener('pause', sync);
+  if (btn) {
+    btn.addEventListener('click', () => {
+      if (v.paused) { userPaused = false; v.play().catch(() => {}); }
+      else { userPaused = true; v.pause(); }
+    });
+    sync();
+  }
+  // Time bar: follows the video, and dragging it jumps to that point; using the button keeps it on screen
+  const bar = v.parentElement.querySelector('.cs-vbar');
+  if (bar) {
+    const range = bar.querySelector('.cs-vbar__range');
+    const time = bar.querySelector('.cs-vbar__time');
+    const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+    const show = () => {
+      const d = v.duration || 0;
+      const p = d ? v.currentTime / d : 0;
+      range.value = Math.round(p * 1000);
+      range.style.setProperty('--p', `${p * 100}%`);
+      range.setAttribute('aria-valuetext', `${fmt(v.currentTime)} of ${fmt(d)}`);
+      time.textContent = `${fmt(v.currentTime)} / ${fmt(d)}`;
+    };
+    ['timeupdate', 'loadedmetadata', 'seeked'].forEach((ev) => v.addEventListener(ev, show));
+    range.addEventListener('input', () => {
+      if (v.duration) v.currentTime = (range.value / 1000) * v.duration;
+      show();
+    });
+    btn?.addEventListener('click', () => v.parentElement.classList.add('is-touched'));
+    show();
+  }
+  if (calm && !btn) { v.controls = true; return; }
   new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) v.play().catch(() => { v.controls = true; });
+    if (e.isIntersecting) { if (!userPaused) v.play().catch(() => { if (!btn) v.controls = true; sync(); }); }
     else v.pause();
   }, { threshold: 0.2 }).observe(v);
 });
@@ -103,4 +143,74 @@ document.querySelectorAll('.cs-pin').forEach((pinBox) => {
   calm.addEventListener('change', layout);
   tiles.forEach((t) => t.querySelectorAll('img').forEach((im) => { if (!im.complete) im.addEventListener('load', layout, { once: true }); }));
   layout();
+});
+
+// Floating case navigation: while case study 01–04 fills the screen, two pills at the bottom offer
+// "All case studies" (back to the cards) and the next case (case 04 leads on to the Outcome).
+(() => {
+  const bar = document.querySelector('.cs-float');
+  if (!bar) return;
+  const next = bar.querySelector('.cs-float__btn--next');
+  const label = next.querySelector('.cs-float__next');
+  const cases = [...document.querySelectorAll('.cs-case-section')];
+  const order = [...cases.map((c) => c.id), 'outcome'];
+  bar.hidden = false;
+  let cur = null;
+  const update = () => {
+    // page positions ignoring transforms (the card-deck effect scales sections while they come in)
+    const docTop = (el) => { let y = 0; for (let n = el; n; n = n.offsetParent) y += n.offsetTop; return y; };
+    const mid = scrollY + innerHeight / 2;
+    const hit = cases.find((c) => { const t = docTop(c); return t <= mid && t + c.offsetHeight >= mid; });
+    bar.classList.toggle('is-on', !!hit);
+    bar.inert = !hit;
+    if (!hit || hit.id === cur) return;
+    cur = hit.id;
+    const to = order[order.indexOf(cur) + 1];
+    next.href = `#${to}`;
+    label.textContent = to === 'outcome' ? 'See the outcome' : `Next: Case ${to.slice(-2)}`;
+  };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
+
+// Flow strip: plays every time it comes well into view (after the section has faded in), and resets once it
+// has left the screen, so coming back (e.g. via "All case studies") plays it again
+(() => {
+  const steps = document.querySelector('.cs-steps');
+  if (!steps || !('IntersectionObserver' in window)) return;
+  steps.classList.add('is-anim');
+  let t;
+  new IntersectionObserver(([e]) => {
+    clearTimeout(t);
+    if (e.isIntersecting && !steps.classList.contains('is-play')) t = setTimeout(() => steps.classList.add('is-play'), 450);
+  }, { rootMargin: '0px 0px -25% 0px', threshold: 0.75 }).observe(steps);
+  new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) { clearTimeout(t); steps.classList.remove('is-play'); }
+  }, { threshold: 0 }).observe(steps);
+})();
+
+// Before/after slider (leads page): drag the handle or anywhere on the picture (mouse, pen, touch);
+// arrow keys move it 5%, Home/End go to the ends. The original layer is cut at --x.
+document.querySelectorAll('.ba__stage').forEach((stage) => {
+  const handle = stage.querySelector('.ba__handle');
+  const set = (p) => {
+    p = Math.max(0, Math.min(100, p));
+    stage.style.setProperty('--x', `${p}%`);
+    handle.setAttribute('aria-valuenow', String(Math.round(p)));
+    handle.setAttribute('aria-valuetext', `${Math.round(p)}% original, ${Math.round(100 - p)}% new`);
+  };
+  const fromEvent = (e) => { const r = stage.getBoundingClientRect(); set(((e.clientX - r.left) / r.width) * 100); };
+  let dragging = false;
+  stage.addEventListener('pointerdown', (e) => { dragging = true; stage.setPointerCapture(e.pointerId); fromEvent(e); handle.focus({ preventScroll: true }); });
+  stage.addEventListener('pointermove', (e) => { if (dragging) fromEvent(e); });
+  const stop = () => { dragging = false; };
+  stage.addEventListener('pointerup', stop); stage.addEventListener('pointercancel', stop);
+  handle.addEventListener('keydown', (e) => {
+    const now = Number(handle.getAttribute('aria-valuenow'));
+    const step = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5 }[e.key];
+    if (step) { set(now + step); e.preventDefault(); }
+    else if (e.key === 'Home') { set(0); e.preventDefault(); }
+    else if (e.key === 'End') { set(100); e.preventDefault(); }
+  });
 });

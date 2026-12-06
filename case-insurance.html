@@ -7,9 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=89">
+  <link rel="stylesheet" href="styles.css?v=231">
 </head>
-<body>
+<body class="page-crn">
 
   <nav class="nav" aria-label="Main">
     <a href="index.html" class="nav__avatar" aria-label="Home"><img src="assets/avatar.jpg" alt="Natalia Mrozik"></a>
@@ -21,86 +21,65 @@
     </a>
   </nav>
 
+  <!-- Minimal case study (after damianskotzke.com/projects/minimal-whiteboard):
+       title, facts tiles + three short blocks, then the After screens in big grey cards without captions -->
   <header class="wrap case-hero">
+    <a class="cs-back" href="index.html#work">← All work</a>
     <p class="case-hero__eyebrow">Insurance platform</p>
-    <h1>Reducing errors in a compliance-critical workflow</h1>
+    <h1>Reducing errors<br> in&nbsp;a&nbsp;compliance-critical workflow</h1>
 
-    <div class="case-intro">
-      <div class="card reveal">
-        <div class="card__row"><span class="card__key">Role</span><div class="card__val">UX Designer</div></div>
-        <div class="card__row"><span class="card__key">Team</span><div class="card__val">Business analysts, developers, PMs, international client teams</div></div>
-        <div class="card__row"><span class="card__key">Scope</span><div class="card__val">User flows · Wireframes · Prototyping · UI redesign · Accessibility (WCAG)</div></div>
-        <div class="card__row"><span class="card__key">Platform</span><div class="card__val">Web application</div></div>
-      </div>
-      <div class="reveal">
-        <div class="text-block">
-          <h3>Context</h3>
-          <p>Insurance agents must manually update Customer Reference Numbers (CRNs) every three months to meet regulatory and integration requirements. The task is simple, but timely and accurate updates are essential for data quality and compliance.</p>
-        </div>
-        <div class="text-block">
-          <h3>Problem</h3>
-          <p>The process lacked visibility, guidance and feedback, making a routine task error-prone. Key issues:</p>
-          <ul style="margin-top: 8px">
-            <li>Missed deadlines — no CRN expiration reminders</li>
-            <li>Input errors — no real-time validation or clear error states</li>
-            <li>Limited feedback after submission</li>
-            <li>An outdated UI that did not meet WCAG guidelines</li>
-          </ul>
-        </div>
-      </div>
+    <!-- Facts as four icon tiles, then Problem / Solution / Result in three columns -->
+    <ul class="crn-facts crn-facts--four" aria-label="Project facts">
+      <li class="crn-fact"><svg class="crn-fact__ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M6 21v-1a6 6 0 0 1 12 0v1"/></svg><span class="crn-fact__key">Role</span><span class="crn-fact__val">UX Designer</span></li>
+      <li class="crn-fact"><svg class="crn-fact__ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="crn-fact__key">Team</span><span class="crn-fact__val">Product Team</span></li>
+      <li class="crn-fact"><svg class="crn-fact__ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span class="crn-fact__key">Platform</span><span class="crn-fact__val">Web</span></li>
+      <li class="crn-fact"><svg class="crn-fact__ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span class="crn-fact__key">Year</span><span class="crn-fact__val">2023</span></li>
+    </ul>
+
+    <div class="cs-cols crn-psr">
+      <div class="cs-col"><h2>Problem</h2><p>Insurance agents were required to&nbsp;update Customer Reference Numbers (CRNs) every three months to&nbsp;meet regulatory requirements. Since CRNs came from&nbsp;an&nbsp;external system that was&nbsp;not integrated with&nbsp;the&nbsp;platform, agents had to&nbsp;enter them manually. The&nbsp;existing workflow lacked clear reminders, input validation and&nbsp;confirmation feedback. The&nbsp;outdated interface also did not meet WCAG&nbsp;accessibility&nbsp;guidelines.</p></div>
+      <div class="cs-col"><h2>Solution</h2><p>I&nbsp;redesigned the&nbsp;CRN update workflow, introducing proactive reminders, real-time input validation and&nbsp;contextual error messages. I&nbsp;simplified date selection based on&nbsp;existing business rules and&nbsp;introduced clear feedback at&nbsp;each stage of&nbsp;the&nbsp;process. The&nbsp;interface was&nbsp;also updated in&nbsp;line with&nbsp;WCAG&nbsp;accessibility&nbsp;guidelines.</p></div>
+      <div class="cs-col"><h2>Result</h2><p>Lower risk of&nbsp;data errors and&nbsp;missed deadlines. Improved accessibility and&nbsp;greater user confidence in&nbsp;a&nbsp;compliance-critical workflow without changing the&nbsp;underlying system logic.</p></div>
     </div>
   </header>
 
-  <main class="stack" style="margin-top: 56px">
-    <div class="challenge reveal">
-      <p class="label">Design challenge</p>
-      <p>How might we design a reliable CRN update workflow that supports compliance while reducing user errors and uncertainty?</p>
-    </div>
+  <main class="stack crn-gallery" style="margin-top: 56px">
+    <figure class="crn-shot reveal"><span class="crn-hot" style="--img:url('assets/crn-01-clean.jpg?v=3')"><img src="assets/crn-01-clean.jpg?v=3" alt="Contract data with the customer reference number and a “5 days left” expiry badge" width="1856" height="1175" loading="lazy"><span class="crn-pop" style="--l:88.847;--t:54.383;--w:5.711;--h:2.894;--r:999;--d:0.00s;--s:1.08" aria-hidden="true"><i></i></span></span><figcaption class="crn-note"><p class="crn-note__was"><span>Before</span>No&nbsp;indication of&nbsp;the&nbsp;upcoming CRN expiration date, making it&nbsp;easy to&nbsp;miss the&nbsp;quarterly update.</p><p class="crn-note__now"><span>Now</span>A&nbsp;countdown badge next to&nbsp;the&nbsp;CRN highlights the&nbsp;upcoming deadline and&nbsp;prompts agents to&nbsp;take action.</p></figcaption></figure>
+    <figure class="crn-shot reveal"><span class="crn-hot" style="--img:url('assets/crn-02-clean.jpg?v=3')"><img src="assets/crn-02-clean.jpg?v=3" alt="Update dialog showing the current number and its dates as read-only fields" width="1856" height="1175" loading="lazy"><span class="crn-pop" style="--l:30.496;--t:29.702;--w:24.353;--h:9.106;--r:10;--d:0.00s;--s:1.04" aria-hidden="true"><i></i></span><span class="crn-pop" style="--l:30.496;--t:40.255;--w:24.353;--h:9.106;--r:10;--d:0.30s;--s:1.04" aria-hidden="true"><i></i></span><span class="crn-pop" style="--l:30.496;--t:50.213;--w:24.353;--h:9.787;--r:10;--d:0.60s;--s:1.04" aria-hidden="true"><i></i></span><span class="crn-pop" style="--l:59.375;--t:60.426;--w:10.129;--h:4.766;--r:8;--d:0.90s;--s:1.08" aria-hidden="true"><i></i></span></span><figcaption class="crn-note"><p class="crn-note__was"><span>Before</span>The&nbsp;current CRN and&nbsp;its&nbsp;validity dates were editable, creating a&nbsp;risk of&nbsp;accidental changes.</p><p class="crn-note__now"><span>Now</span>Existing data is&nbsp;read-only, and&nbsp;the&nbsp;“Add another” action allows agents to&nbsp;enter a&nbsp;new CRN separately.</p></figcaption></figure>
+    <figure class="crn-shot reveal"><span class="crn-hot" style="--img:url('assets/crn-04-clean.jpg?v=3')"><img src="assets/crn-04-clean.jpg?v=3" alt="Next number with a valid CRN confirmed by a green tick and the start date filled in" width="1856" height="1175" loading="lazy"><span class="crn-pop" style="--l:51.940;--t:34.723;--w:1.832;--h:2.979;--r:999;--d:0.00s;--s:1.14" aria-hidden="true"><i></i></span></span><figcaption class="crn-note"><p class="crn-note__was"><span>Before</span>Incorrect or&nbsp;incomplete CRNs were only detected after saving.</p><p class="crn-note__now"><span>Now</span>Real-time validation provides immediate feedback while the&nbsp;start date is&nbsp;automatically populated based on&nbsp;the&nbsp;previous validity period.*<small class="crn-note__foot">*It&nbsp;took a&nbsp;little convincing to&nbsp;get the&nbsp;developers on&nbsp;board, but&nbsp;we made it&nbsp;happen!</small></p></figcaption></figure>
+    <figure class="crn-shot reveal"><span class="crn-hot" style="--img:url('assets/crn-05-clean.jpg?v=3')"><img src="assets/crn-05-clean.jpg?v=3" alt="Date picker that greys out invalid dates and preselects the earliest valid end date" width="1856" height="1175" loading="lazy"><span class="crn-pop" style="--l:35.108;--t:70.468;--w:2.996;--h:4.732;--r:999;--d:0.00s;--s:1.1" aria-hidden="true"><i></i></span><span class="crn-pop" style="--l:38.103;--t:70.468;--w:2.996;--h:4.732;--r:999;--d:0.05s;--s:1.1" aria-hidden="true"><i></i></span><span class="crn-pop" style="--l:41.099;--t:70.468;--w:2.996;--h:4.732;--r:999;--d:0.10s;--s:1.1" aria-hidden="true"><i></i></span><span class="crn-pop" style="--l:44.095;--t:70.468;--w:2.996;--h:4.732;--r:999;--d:0.15s;--s:1.1" aria-hidden="true"><i></i></span><span class="crn-pop" style="--l:47.091;--t:70.468;--w:2.996;--h:4.732;--r:999;--d:0.20s;--s:1.1" aria-hidden="true"><i></i></span><span class="crn-pop" style="--l:50.086;--t:70.468;--w:2.996;--h:4.732;--r:999;--d:0.25s;--s:1.1" aria-hidden="true"><i></i></span><span class="crn-pop" style="--l:32.112;--t:75.277;--w:2.996;--h:4.732;--r:999;--d:0.30s;--s:1.1" aria-hidden="true"><i></i></span><span class="crn-pop" style="--l:35.108;--t:75.277;--w:2.996;--h:4.732;--r:999;--d:0.35s;--s:1.1" aria-hidden="true"><i></i></span><span class="crn-pop" style="--l:38.103;--t:75.277;--w:2.996;--h:4.732;--r:999;--d:0.40s;--s:1.1" aria-hidden="true"><i></i></span><span class="crn-pop" style="--l:41.099;--t:75.277;--w:2.996;--h:4.732;--r:999;--d:0.45s;--s:1.1" aria-hidden="true"><i></i></span><span class="crn-pop" style="--l:44.095;--t:75.277;--w:2.996;--h:4.732;--r:999;--d:0.50s;--s:1.1" aria-hidden="true"><i></i></span><span class="crn-pop" style="--l:47.091;--t:75.277;--w:2.996;--h:4.732;--r:999;--d:0.55s;--s:1.1" aria-hidden="true"><i></i></span><span class="crn-pop" style="--l:50.086;--t:75.277;--w:2.996;--h:4.732;--r:999;--d:0.60s;--s:1.1" aria-hidden="true"><i></i></span><span class="crn-pop" style="--l:32.112;--t:80.085;--w:2.996;--h:4.732;--r:999;--d:0.65s;--s:1.1" aria-hidden="true"><i></i></span><span class="crn-pop" style="--l:35.108;--t:80.085;--w:2.996;--h:4.732;--r:999;--d:1.30s;--s:1.16" aria-hidden="true"><i></i></span></span><figcaption class="crn-note"><p class="crn-note__was"><span>Before</span>Dates had to&nbsp;be&nbsp;entered manually, allowing users to&nbsp;enter dates that did not comply with&nbsp;business rules.</p><p class="crn-note__now"><span>Now</span>A&nbsp;date picker guides users towards valid dates by&nbsp;disabling invalid options and&nbsp;preselecting the&nbsp;earliest valid end date.</p></figcaption></figure>
+    <figure class="crn-shot reveal"><span class="crn-hot" style="--img:url('assets/crn-06-clean.jpg?v=3')"><img src="assets/crn-06-clean.jpg?v=3" alt="Completed form with the Confirm button active" width="1856" height="1175" loading="lazy"><span class="crn-pop" style="--l:56.519;--t:70.979;--w:12.554;--h:5.702;--r:10;--d:0.00s;--s:1.06" aria-hidden="true"><i></i></span></span><figcaption class="crn-note"><p class="crn-note__was"><span>Before</span>Users could submit the&nbsp;form even when required fields were incomplete.</p><p class="crn-note__now"><span>Now</span>The&nbsp;Confirm button becomes active only when all&nbsp;required fields are correctly completed.</p></figcaption></figure>
+    <figure class="crn-shot reveal"><span class="crn-hot" style="--img:url('assets/crn-08-clean.jpg?v=3')"><img src="assets/crn-08-clean.jpg?v=3" alt="Error state: “This reference number is already registered”" width="1856" height="1175" loading="lazy"><span class="crn-pop" style="--l:30.927;--t:39.234;--w:23.707;--h:2.638;--r:6;--d:0.00s;--s:1.05" aria-hidden="true"><i></i></span></span><figcaption class="crn-note"><p class="crn-note__was"><span>Before</span>A&nbsp;number that was&nbsp;already in&nbsp;use gave no&nbsp;warning.</p><p class="crn-note__now"><span>Now</span>An&nbsp;inline error message explains why the&nbsp;CRN is&nbsp;invalid. The&nbsp;Confirm button remains disabled until the&nbsp;error is&nbsp;corrected.</p></figcaption></figure>
+    <figure class="crn-shot reveal"><span class="crn-hot" style="--img:url('assets/crn-09-clean.jpg?v=3')"><img src="assets/crn-09-clean.jpg?v=3" alt="End date marked as Undefined for an open-ended period" width="1856" height="1175" loading="lazy"><span class="crn-pop" style="--l:54.741;--t:55.489;--w:7.759;--h:3.404;--r:8;--d:0.00s;--s:1.08" aria-hidden="true"><i></i></span></span><figcaption class="crn-note"><p class="crn-note__was"><span>Before</span>There was&nbsp;no&nbsp;option to&nbsp;indicate that a&nbsp;validity period had no&nbsp;defined end date.</p><p class="crn-note__now"><span>Now</span>The&nbsp;“Undefined” checkbox allows users to&nbsp;leave the&nbsp;end date unspecified and&nbsp;disables the&nbsp;corresponding date field.</p></figcaption></figure>
+    <figure class="crn-shot reveal"><span class="crn-hot" style="--img:url('assets/crn-07-clean.jpg?v=3')"><img src="assets/crn-07-clean.jpg?v=3" alt="Contract data with the toast “Customer Reference Number updated” and the new CRN" width="1856" height="1175" loading="lazy"><span class="crn-pop" style="--l:69.881;--t:9.957;--w:27.371;--h:7.234;--r:12;--d:0.00s;--s:1.04" aria-hidden="true"><i></i></span></span><figcaption class="crn-note"><p class="crn-note__was"><span>Before</span>Users received no&nbsp;confirmation that the&nbsp;CRN had been successfully updated.</p><p class="crn-note__now"><span>Now</span>A&nbsp;success notification confirms the&nbsp;update and&nbsp;the&nbsp;expiration warning badge disappears.</p></figcaption></figure>
 
-    <figure class="shot reveal">
-      <div class="shot__frame shot__frame--navy shot__frame--wide"><img src="assets/ins-flow-1.jpg" alt="Contract data view with CRN expiration indicator and update dialog"></div>
-      <p class="scroll-hint wrap">← swipe to see the whole flow →</p>
-      <figcaption class="shot__cap wrap">
-        <h3>Visibility before the deadline</h3>
-        <p>A CRN expiration indicator appears 14 days before the number expires, and reminders can be set for 14, 7 or 3 days ahead. The current CRN is shown read-only, and a new one is added via “Add another” — with the start date pre-filled to avoid gaps in data continuity.</p>
-      </figcaption>
-    </figure>
-
-    <figure class="shot reveal">
-      <div class="shot__frame shot__frame--navy shot__frame--wide"><img src="assets/ins-flow-2.jpg" alt="Real-time validation, smart date picker, confirm and success states"></div>
-      <p class="scroll-hint wrap">← swipe to see the whole flow →</p>
-      <figcaption class="shot__cap wrap">
-        <h3>Validation &amp; clear feedback</h3>
-        <p>The CRN is validated in real time, the calendar preselects the earliest eligible end date, and “Confirm” activates only when all required fields are complete. After saving, users return to the contract view with a confirmation message.</p>
-      </figcaption>
-    </figure>
-
-    <figure class="shot reveal">
-      <div class="shot__frame shot__frame--navy shot__frame--wide"><img src="assets/ins-flow-3.jpg" alt="Error state and undefined end date option"></div>
-      <figcaption class="shot__cap wrap">
-        <h3>Error states &amp; open-ended periods</h3>
-        <p>Contextual messages explain when a CRN is invalid or already in use. For open-ended validity, users can mark the end date as undefined.</p>
-      </figcaption>
-    </figure>
-
-    <section class="section section--navy" style="margin: 12px 0">
-      <div class="wrap outcome reveal">
-        <div><p class="label">Results</p></div>
-        <p class="statement statement--on-navy">Regulatory and system constraints meant the underlying workflow couldn't change — so the project focused on the experience: a refreshed, WCAG-compliant interface with proactive reminders, validation and clear feedback. The workflow became more transparent, accessible and predictable, reducing errors and increasing user confidence.</p>
+    <!-- After-only flow animation on the real mockups at native size: a cursor clicking through the flow
+         clicking along the prototype arrows, no captions. Rendered by tools/crn-after-flow.swift -->
+    <figure class="cs-media cs-media--video cs-media--ctl crn-shot crn-video reveal">
+      <video class="cs-video" src="assets/crn-after-flow.mp4?v=8" poster="assets/crn-after-flow-poster.jpg?v=8" muted loop playsinline preload="metadata" aria-label="The new CRN update step by step: expiry reminder, read-only current number, pre-filled start date, validation as you type, a date picker with only valid dates, Confirm active when complete, and a success message"></video>
+      <button class="cs-vctl" type="button" aria-label="Pause video" aria-pressed="false">
+        <svg class="cs-vctl__pause" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg>
+        <svg class="cs-vctl__play" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+      </button>
+      <div class="cs-vbar">
+        <input class="cs-vbar__range" type="range" min="0" max="1000" step="1" value="0" aria-label="Video position">
+        <span class="cs-vbar__time" aria-hidden="true">0:00 / 0:00</span>
       </div>
-    </section>
+    </figure>
+  </main>
 
-    <a class="next reveal" href="case-sales.html">
+  <div class="stack crn-next">
+    <a class="next reveal" href="case-leads-table.html">
       <div>
         <p class="label">Next case</p>
-        <h3>From search to leads: bulk lead creation</h3>
+        <h3>Rethinking table interactions &amp; bulk&nbsp;actions</h3>
       </div>
       <span class="next__arrow"><svg width="22" height="22" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m0 0L9 4m4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </a>
-  </main>
+  </div>
 
-  <!-- CONTACT: the last navy card, followed only by the credits line. "Let's talk!" on top; under it, on the
-       right: where and when I am (live clock), then my e-mail (click copies) and LinkedIn as plain text links -->
+  <!-- CONTACT: the last navy card, followed only by the credits line. "Let's talk!" on top; right under it my e-mail
+       (click copies) and LinkedIn as plain text links; on the right, level with them: where and when I am (live clock) -->
   <section class="section section--navy contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap contact__grid reveal">
       <!-- the hero logo above the title, drawing itself in (same stroke mask as the hero) when the card comes into view -->
@@ -119,10 +98,11 @@
   <!-- Quiet credits line under the last card -->
   <footer class="footer">
     <span>© 2026 Natalia Mrozik</span>
-    <p class="footer__credit">Designed with Claude, with a little help from Figma 😊</p>
-    <a class="footer__top" href="#">Back to top ↑</a>
+    <p class="footer__credit">Designed with&nbsp;Claude, with&nbsp;a&nbsp;little help from&nbsp;Figma 😊</p>
+    <a class="footer__top" href="#">Back to&nbsp;top ↑</a>
   </footer>
 
-  <script src="script.js?v=43"></script>
+  <script src="script.js?v=47"></script>
+  <script src="case-sales.js?v=6"></script>
 </body>
 </html>

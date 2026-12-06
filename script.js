@@ -357,3 +357,24 @@ document.querySelectorAll('[data-copy]').forEach((btn) => {
   addEventListener('resize', update);
   update();
 })();
+
+// CRN case: what changed lifts out of each mockup once when the screen comes into view (kept under 5 s for
+// WCAG 2.2.2), and plays again when the card is hovered or focused
+(() => {
+  const hots = document.querySelectorAll('.crn-hot');
+  if (!hots.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const play = (h) => {
+    if (h.classList.contains('is-playing')) return;
+    h.classList.add('is-playing');
+    const pops = h.querySelectorAll('.crn-pop'); let left = pops.length;
+    pops.forEach((p) => p.addEventListener('animationend', () => { if (--left === 0) h.classList.remove('is-playing'); }, { once: true }));
+  };
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) play(e.target); }), { threshold: 0.6 });
+  hots.forEach((h) => {
+    io.observe(h);
+    const card = h.closest('.crn-shot');
+    card.addEventListener('mouseenter', () => play(h));
+    card.addEventListener('focusin', () => play(h));
+  });
+})();
+
