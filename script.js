@@ -89,18 +89,18 @@ document.querySelectorAll('[data-copy]').forEach((btn) => {
   io.observe(logo);
 })();
 
-// Contact clock: "Sun, Nov 15, 11:05:31 PM" in Gdańsk, ticking every second
+// Contact clock: "Sun, Nov 15, 11:05 PM" in Gdańsk, updated on each new minute (no ticking seconds)
 (() => {
   const el = document.querySelector('[data-clock-live]');
   if (!el) return;
   const timeZone = el.dataset.clockLive;
-  const time = new Intl.DateTimeFormat('en-US', { timeZone, hour: 'numeric', minute: '2-digit', second: '2-digit' });
+  const time = new Intl.DateTimeFormat('en-US', { timeZone, hour: 'numeric', minute: '2-digit' });
   const day = new Intl.DateTimeFormat('en-US', { timeZone, weekday: 'short', month: 'short', day: 'numeric' });
   const tick = () => {
     const now = new Date();
     el.textContent = `${day.format(now)}, ${time.format(now)}`;
     el.dateTime = now.toISOString();
-    setTimeout(tick, 1000 - (now % 1000) + 20);
+    setTimeout(tick, 60000 - (now % 60000) + 20);
   };
   tick();
 })();
