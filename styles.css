@@ -287,12 +287,15 @@ a { color: inherit; text-decoration: none; }
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   box-shadow: inset 0 0 0 1px rgba(20, 32, 43, .08), var(--shadow-sm);
 }
+/* "Web · Title": the platform comes first (muted), a middle dot, then the title. Visual order only — the DOM keeps
+   the title (h3) first for screen readers. */
 .tile__meta {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  display: flex; justify-content: flex-start; align-items: baseline; gap: 8px;
   font-size: var(--text-sm); font-weight: 600; letter-spacing: -0.01em; color: var(--muted);
 }
 .tile__meta h3 { font-size: inherit; font-weight: inherit; line-height: 1.4; color: var(--ink); }
-.tile__meta span { flex-shrink: 0; }
+.tile__meta span { flex-shrink: 0; order: -1; }
+.tile__meta span::after { content: "·"; margin-left: 8px; }
 
 /* Tile hover: the cover lights up, gets a soft glow and the screenshot lifts */
 .tile__media { transition: box-shadow .4s ease, transform .4s cubic-bezier(.2,.7,.2,1); }
@@ -1341,3 +1344,13 @@ body.page-crn.page-roles { background: #eef2f7; }
    the side gap scales down with the window and never drops under the page gutter */
 .page-ai .crn-gallery > .crn-shot,
 .page-ai .crn-gallery > .ba { max-width: none; width: auto; margin-left: max(4px, calc(7.08vw - 12px), calc((100vw - 1440px) / 2 + 90px)); margin-right: max(4px, calc(7.08vw - 12px), calc((100vw - 1440px) / 2 + 90px)); }   /* .stack already pads 12 px */
+
+/* AI permissions case (working title): the animation and the shot sit on the shared dotted sheet (#F8F8F8, dots #D3D8DF — Figma 804:103600) */
+.tile__media--paper { background: #f8f8f8; }
+.crn-gallery > .ai-video--paper, .crn-gallery > .ai-shot--paper { background: #f8f8f8; }
+
+/* Mobile: case headers had no side margin (the shorthand padding on .case-hero cancels .wrap's gutter), so the
+   title and the Context/Problem/Goal columns inside it touched the screen edges on phones. Desktop unchanged. */
+@media (max-width: 900px) {
+  .case-hero { padding-left: var(--gutter); padding-right: var(--gutter); }
+}

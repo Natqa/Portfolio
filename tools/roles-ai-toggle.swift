@@ -3,7 +3,7 @@
 // AI Assistant turns on, the nested Take Actions row becomes enabled and Save turns active → the cursor moves to Save.
 // Side and top navigation are skeleton placeholders; the lifted element is the AI Capabilities card plus its footer.
 // Inputs (1x exports): base-off.png / base-on.png (frame 1 and frame 4 without Dim/Card/Cursor, 1600×1200),
-// card-off.png / card-on.png (the zoomed Card + footer of frames 2 and 4 without its shadow, 1344×724).
+// card-off.png / card-on.png (the zoomed Card — tabs + card + footer — of frames 2 and 4 without its shadow, 1340×756).
 // Build: swiftc -O tools/roles-ai-toggle.swift -o x && ./x <dir with pngs> assets/roles-ai-toggle.mp4 poster.png
 import AVFoundation
 import CoreGraphics
@@ -29,11 +29,11 @@ func lerp(_ a: CGFloat, _ b: CGFloat, _ k: Double) -> CGFloat { a + (b - a) * CG
 func lerpP(_ a: CGPoint, _ b: CGPoint, _ k: Double) -> CGPoint { CGPoint(x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k)) }
 
 // ---- geometry (top-left, from the Figma frames) ----
-let screen = CGRect(x: 80, y: 88, width: 1440, height: 1024)
-let cardFrom = CGRect(x: 200, y: 540, width: 960, height: 517)   // card + footer where they sit in the screen
-let cardTo = CGRect(x: 128, y: 238, width: 1344, height: 724)    // zoomed ×1.4, centred
-let aiChatToggle = CGPoint(x: 1401, y: 417)                       // cursor tip on the AI Assistant toggle (frame 3)
-let saveButton = CGPoint(x: 1426, y: 922)                         // Save, now active (frame 5)
+let screen = CGRect(x: 115, y: 88, width: 1370, height: 1024)
+let cardFrom = CGRect(x: 219, y: 461, width: 1072, height: 605)  // tabs + card + footer (16 px page-bg padding) where they sit in the screen
+let cardTo = CGRect(x: 130, y: 222, width: 1340, height: 756.25) // zoomed ×1.25 (1340 wide), centred
+let aiChatToggle = CGPoint(x: 1384, y: 467)                       // cursor tip on the AI Assistant toggle (frame 3)
+let saveButton = CGPoint(x: 1374, y: 907)                         // Save, now active (frame 5)
 let rest = CGPoint(x: 1250, y: 1080)
 
 // ---- timeline (seconds) ----
@@ -69,10 +69,10 @@ func drawFrame(_ c: CGContext, _ t: Double) {
   // the card lifts out and zooms in
   let r = CGRect(x: lerp(cardFrom.minX, cardTo.minX, focus), y: lerp(cardFrom.minY, cardTo.minY, focus),
                  width: lerp(cardFrom.width, cardTo.width, focus), height: lerp(cardFrom.height, cardTo.height, focus))
-  let rad = lerp(8, 11.2, focus)
+  let rad = lerp(12, 16, focus)
   if focus > 0 {
-    c.saveGState(); c.setShadow(offset: CGSize(width: 0, height: 2), blur: 20 * CGFloat(focus), color: rgb(0x000000, 0.2 * CGFloat(focus)))
-    c.addPath(rounded(r, rad)); c.setFillColor(WHITE); c.fillPath(); c.restoreGState()
+    c.saveGState(); c.setShadow(offset: CGSize(width: 0, height: 22 * CGFloat(focus)), blur: 60 * CGFloat(focus), color: rgb(0x000000, 0.16 * CGFloat(focus)))
+    c.addPath(rounded(r, rad)); c.setFillColor(rgb(0xF5F5F5)); c.fillPath(); c.restoreGState()
   }
   c.saveGState(); c.addPath(rounded(r, rad)); c.clip()
   drawImg(c, cardOff, r)
