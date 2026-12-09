@@ -394,7 +394,8 @@ a { color: inherit; text-decoration: none; }
 .about { display: grid; grid-template-columns: clamp(160px, 15vw, 218px) minmax(0, 620px); gap: clamp(48px, 10vw, 140px); align-items: start; }
 /* Portrait: small square at the top of the text, as in Figma; cropped around the face */
 .about__photo { aspect-ratio: 1; border-radius: var(--radius-lg); overflow: hidden; background: var(--surface); }
-.about__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+/* Crop from her Figma photo (79:514): a square from 25% down the image, 95% of its width. Margins in % of the square's width. */
+.about__photo img { display: block; width: 105.5%; max-width: none; height: auto; aspect-ratio: 2 / 3; margin: -40% 0 0 -2.75%; }
 /* both paragraphs in the lead size, a blank line between them (as in Figma) */
 .about__text { margin: 0 0 32px; font-size: var(--text-lg); line-height: 1.5; letter-spacing: -0.005em; }
 .about__text p + p { margin-top: 1em; }
