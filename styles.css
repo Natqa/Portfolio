@@ -21,9 +21,9 @@
   --ring: var(--ink);
   --gutter: clamp(16px, 4vw, 48px);
   --max: 1280px;
-  --sans: "Manrope", system-ui, -apple-system, sans-serif;
-  /* Type: one family (Manrope), three weights (400 text, 500 UI, 600 headings) and seven sizes.
-     Sizes after apple.com, evened out so each step reads (72/40/24/20/17/15/12); Manrope runs wide, so body keeps normal tracking.
+  --sans: "Geist", system-ui, -apple-system, sans-serif;
+  /* Type: one family (Geist), three weights (400 text, 500 UI, 600 headings) and seven sizes.
+     Sizes after apple.com, evened out so each step reads (72/40/24/20/17/15/12); body keeps normal tracking.
      Every font-size in this file uses one of these. */
   --text-xs: 12px;                          /* tags, labels, tooltips, footer credits */
   --text-sm: 15px;                          /* UI: menu, buttons, meta, captions, small links */
